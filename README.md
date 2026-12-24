@@ -31,6 +31,8 @@ FedLoRA-Fair/
 │   │   └── HK/
 │   └── splits/             # Reproducible per-site train/val/test split manifests
 ├── docs/
+│   ├── day1_paper_notes.md # Day 1 reading notes on FedSCA, FedEx-LoRA, q-FFL (Intern 11)
+│   ├── paper_comparison.md # Shared paper comparison table (started with first 3 rows)
 │   └── task_board.md       # Day 1 task board snapshot & GitHub Projects setup
 ├── env/                    # Pinned environment files (Intern 13)
 ├── experiments/
@@ -65,7 +67,7 @@ Stand-up lead: **Intern 11**
 - [x] Initial `README.md` (Intern 12)
 - [x] Draft task board & GitHub Projects guide in `docs/task_board.md` (Intern 12 — *live GitHub board still needs to be created on GitHub*)
 - [x] Initial dataset catalog & metadata manifest for the 6 prostate MRI sites in `data/README.md` & `data/metadata/site_manifest.csv` (Intern 12 — *downloads pending*)
-- [ ] First 3 paper comparison table rows (Intern 11)
+- [x] First 3 paper comparison table rows in `docs/paper_comparison.md` & notes in `docs/day1_paper_notes.md` (Intern 11)
 - [ ] Pinned environment dependencies in `env/` (Intern 13)
 - [ ] SAM ViT-B smoke-test log with initial GPU memory in `experiments/smoke_tests/` (Intern 13)
 - [ ] Standardized run-log format & `.github/` issue/PR templates (Intern 14)

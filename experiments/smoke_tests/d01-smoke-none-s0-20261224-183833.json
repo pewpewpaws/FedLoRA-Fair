@@ -1,0 +1,37 @@
+{
+  "run_id": "d01-smoke-none-s0-20261224-183833",
+  "day": 1,
+  "owner": "I3",
+  "status": "ok",
+  "error": null,
+  "git_commit": "ddab00c3bc9114b715f6e26d384f8b1ae206db6c",
+  "git_dirty": false,
+  "method": "smoke",
+  "aggregation": "none",
+  "weighting_params": {},
+  "seed": 0,
+  "sites": [
+    "SYNTHETIC"
+  ],
+  "budget": {
+    "rounds": 0,
+    "local_epochs": 0,
+    "batch_size": 1,
+    "max_steps": 1
+  },
+  "split_version": "smoke-only",
+  "is_test_eval": false,
+  "hardware": {
+    "gpu_name": "Tesla T4",
+    "vram_limit_mb": 8192,
+    "peak_vram_mb": 2771.21,
+    "platform": "colab_t4"
+  },
+  "duration_sec": 16.304,
+  "per_site_dice": null,
+  "avg_dice": null,
+  "worst_site_dice": null,
+  "artifact_paths": [],
+  "command": "python3 scripts/smoke_test_sam.py --checkpoint /content/weights/sam_vit_b_01ec64.pth --device cuda --seed 0 --day 1 --owner I3 --max-duration-sec 900 --output-dir experiments/smoke_tests",
+  "notes": "total_vram_mb=14912.7; device=cuda; checkpoint=sam_vit_b_01ec64.pth (357.7 MB, sha256=ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912); model=sam_vit_b, params=93735472; synthetic_input=1024x1024x3 uint8, 1 foreground point; masks_shape=[3, 1024, 1024], scores=[0.9961, 0.9824, 0.299]; peak_reserved_vram_mb=3104.0; env: python=3.13.18, torch=2.14.1+cu130, torchvision=0.29.1+cu130, cuda=13.0, segment_anything=1.0, peft=0.22.0, numpy=2.5.5, pillow=13.0.0"
+}

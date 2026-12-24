@@ -1,22 +1,88 @@
 # FedLoRA-Fair
 
-## Project Goal
+Fair and parameter-efficient federated fine-tuning of **SAM (ViT-B)** with **LoRA** adapters for multi-site **prostate MRI segmentation**.
 
-**FedLoRA-Fair** aims to develop a **fair, privacy-preserving, and parameter-efficient federated learning framework** for multi-site **prostate MRI segmentation**.
+This repository hosts the collaborative implementation, dataset organization, federation pipelines, evaluation logs, and literature notes for **FedLoRA-Fair** (referencing foundational work including **FedSCA**, **FedEx-LoRA**, and **q-FFL**).
 
-Specifically, this project explores adapting the **Segment Anything Model (SAM, ViT-B)** using lightweight **LoRA (Low-Rank Adaptation)** modules across heterogeneous clinical sites—so institutions can collaboratively improve segmentation performance without sharing patient data, while keeping communication/compute costs low and addressing cross-site performance disparities (fairness) across scanners, field strengths, and institutions.
+---
 
-### Core Objectives
-1. **Parameter-efficient adaptation:** Fine-tune SAM ViT-B via LoRA adapters rather than updating and communicating full backbone weights.
-2. **Multi-site federated evaluation:** Benchmark across 6 heterogeneous prostate T2-weighted MRI sites (**RUNMC, BMC, I2CVB, UCL, BIDMC, HK**; derived from NCI-ISBI 2013, I2CVB, and PROMISE12).
-3. **Cross-site fairness:** Track both overall and worst-site segmentation performance, drawing on literature including **FedSCA**, **FedEx-LoRA**, and **q-FFL**.
-4. **Reproducibility:** Maintain deterministic data splits, pinned dependencies, standardized run logs (settings, seed, code version, peak memory), and verified dataset citations.
+## Repository Layout
 
-## Team Structure
-- **Intern 11 (Research & Methods):** Literature review (FedSCA, FedEx-LoRA, q-FFL) and shared paper comparison table.
-- **Intern 12 (Data & Splits):** Repository structure, task board, 6-site prostate MRI dataset sourcing/verification, and deterministic splits.
-- **Intern 13 (Model & Federation):** Pinned PyTorch environment, SAM ViT-B + LoRA implementation, smoke tests, and federated aggregation.
-- **Intern 14 (Evaluation & Experiments):** Standardized run-log format, fairness evaluation metrics, and GitHub issue/PR templates.
+```text
+FedLoRA-Fair/
+├── configs/                # Experiment, dataset, and federation configs
+├── data/
+│   ├── README.md           # 6-site prostate MRI dataset catalog & access notes
+│   ├── metadata/
+│   │   └── site_manifest.csv  # Machine-readable metadata & download status
+│   ├── raw/                # Original downloaded volumes per site (git-ignored)
+│   │   ├── RUNMC/
+│   │   ├── BMC/
+│   │   ├── I2CVB/
+│   │   ├── UCL/
+│   │   ├── BIDMC/
+│   │   └── HK/
+│   ├── processed/          # Harmonized / resized volumes per site (git-ignored)
+│   │   ├── RUNMC/
+│   │   ├── BMC/
+│   │   ├── I2CVB/
+│   │   ├── UCL/
+│   │   ├── BIDMC/
+│   │   └── HK/
+│   └── splits/             # Reproducible per-site train/val/test split manifests
+├── docs/
+│   └── task_board.md       # Day 1 task board snapshot & GitHub Projects setup
+├── env/                    # Pinned environment files (Intern 13)
+├── experiments/
+│   ├── smoke_tests/        # Short smoke-test logs & GPU memory checks (Intern 13)
+│   └── runs/               # Standardized experiment run logs (Intern 14)
+├── scripts/                # Data prep, verification, and utility scripts
+├── src/
+│   ├── data/               # Dataset loaders & transforms (Intern 12)
+│   ├── models/             # SAM ViT-B + LoRA modules (Intern 13)
+│   ├── federation/         # Federated aggregation & client loops (Intern 13)
+│   └── evaluation/         # Metrics, fairness analysis & logging (Intern 14)
+└── tests/                  # Unit & sanity tests
+```
 
-## Status
-Initial repository setup (`main` initialized with project goal `README.md` and `.gitignore`). Additional layout, dataset documentation, verified citations, task board, and scripts are tracked via pull requests.
+> **Note on tracked files:** Raw/processed MRI files and model checkpoints are ignored by `.gitignore`. Only directory structure (`.gitkeep`), documentation, metadata CSVs, and deterministic split lists belong in Git.
+
+---
+
+## Team Roles (Day 1 — Set Up)
+
+Stand-up lead: **Intern 11**
+
+| Role | Focus | Day 1 Deliverables |
+| :--- | :--- | :--- |
+| **Intern 11** | Research & Methods | Read FedSCA, FedEx-LoRA, and q-FFL; start shared paper comparison table (first 3 rows). |
+| **Intern 12** | Data & Splits | Create repository layout & data folders, write initial `README.md`, open task board, start locating the 6 prostate MRI site datasets. |
+| **Intern 13** | Model & Federation | Install PyTorch, pin environment dependencies, load SAM ViT-B, run smoke test (<= 15 min) logging initial GPU memory. |
+| **Intern 14** | Evaluation & Experiments | Define standardized run-log format (settings, seed, code version, peak memory) and add GitHub issue/PR templates (`.github/`). |
+
+### Day 1 Hand-in Checklist
+- [x] Initial repository layout & `data/` folders (Intern 12)
+- [x] Initial `README.md` (Intern 12)
+- [x] Draft task board & GitHub Projects guide in `docs/task_board.md` (Intern 12 — *live GitHub board still needs to be created on GitHub*)
+- [x] Initial dataset catalog & metadata manifest for the 6 prostate MRI sites in `data/README.md` & `data/metadata/site_manifest.csv` (Intern 12 — *downloads pending*)
+- [ ] First 3 paper comparison table rows (Intern 11)
+- [ ] Pinned environment dependencies in `env/` (Intern 13)
+- [ ] SAM ViT-B smoke-test log with initial GPU memory in `experiments/smoke_tests/` (Intern 13)
+- [ ] Standardized run-log format & `.github/` issue/PR templates (Intern 14)
+
+---
+
+## Datasets
+
+We target the standard **6-site prostate T2-weighted MRI segmentation benchmark** (116 cases total): **RUNMC, BMC, I2CVB, UCL, BIDMC, HK**, derived from **NCI-ISBI 2013**, **I2CVB**, and **PROMISE12**.
+
+See [`data/README.md`](data/README.md) for source links, scanner characteristics, case counts, and directory conventions.
+
+---
+
+## Getting Started (Data & Splits)
+
+1. Install Git (if not already installed) and initialize/push this repository to `https://github.com/pewpewpaws/FedLoRA-Fair.git`.
+2. Review [`data/README.md`](data/README.md) and download the 6 prostate MRI site datasets into `data/raw/<SITE>/`.
+3. Update the `status` and `local_path` columns in [`data/metadata/site_manifest.csv`](data/metadata/site_manifest.csv) as each site is verified locally.
+4. Wait for Intern 13's pinned environment file in `env/` before running training or smoke-test scripts.

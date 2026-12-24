@@ -1,0 +1,7 @@
+site_code,domain,institution,source_benchmark,expected_cases,field_strength_T,scanner_vendor,primary_source_url,bundle_url,status,verified_cases,notes
+RUNMC,A,Radboud University Nijmegen Medical Centre,NCI-ISBI 2013,30,3.0,Siemens,https://www.cancerimagingarchive.net/analysis-result/isbi-mr-prostate-2013/,https://liuquande.github.io/SAML/,located_not_downloaded,0,Confirm license and whole-gland vs zone mask labels
+BMC,B,Boston Medical Center,NCI-ISBI 2013,30,1.5,Philips,https://www.cancerimagingarchive.net/analysis-result/isbi-mr-prostate-2013/,https://liuquande.github.io/SAML/,located_not_downloaded,0,Confirm license and whole-gland vs zone mask labels
+I2CVB,C,HCRUDB / I2CVB,I2CVB,19,3.0,Siemens,https://i2cvb.github.io/,https://liuquande.github.io/SAML/,located_not_downloaded,0,Check Zenodo access terms if downloading original archive
+UCL,D,University College London,PROMISE12,13,1.5 & 3.0,Siemens,https://zenodo.org/records/8026660,https://liuquande.github.io/SAML/,located_not_downloaded,0,Verify mixed 1.5T/3.0T spacing and orientation
+BIDMC,E,Beth Israel Deaconess Medical Center,PROMISE12,12,3.0,GE,https://zenodo.org/records/8026660,https://liuquande.github.io/SAML/,located_not_downloaded,0,Verify GE coil bias / intensity range
+HK,F,Haukeland University Hospital,PROMISE12,12,1.5,Siemens,https://zenodo.org/records/8026660,https://liuquande.github.io/SAML/,located_not_downloaded,0,Confirm endorectal coil / voxel spacing differences

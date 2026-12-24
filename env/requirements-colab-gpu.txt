@@ -1,0 +1,19 @@
+# Google Colab / Linux CUDA GPU environment
+# Target CUDA wheel index verified to host torch 2.16.0 & torchvision 0.29.2
+# (cp311-cp314 manylinux_2_28_x86_64) as of 2026-12-24:
+#   https://download.pytorch.org/whl/cu132
+#
+# NOTE: Pending live Google Colab GPU verification. If the allocated Colab VM's
+# NVIDIA driver supports an older CUDA max version than 13.2, record the actual
+# driver/CUDA/PyTorch versions printed by the notebook and update these pins in
+# Phase 6 to match the genuine executed GPU run.
+#
+# Install:
+#   pip install -r env/requirements-colab-gpu.txt
+
+--extra-index-url https://download.pytorch.org/whl/cu132
+
+torch==2.16.0+cu132
+torchvision==0.29.2+cu132
+
+-r requirements-base.txt

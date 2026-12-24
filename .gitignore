@@ -52,3 +52,10 @@ build/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Local secrets & credentials
+.env
+.env.*
+*.pem
+*.key
+credentials.json

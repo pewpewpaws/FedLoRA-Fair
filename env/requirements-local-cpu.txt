@@ -1,0 +1,12 @@
+# Local CPU environment (Windows/Linux laptop without NVIDIA GPU)
+# Verified locally on Windows 10/11, Intel HD Graphics 520, Python 3.13.14.
+#
+# Install:
+#   pip install -r env/requirements-local-cpu.txt
+
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+torch==2.16.0+cpu
+torchvision==0.29.2+cpu
+
+-r requirements-base.txt

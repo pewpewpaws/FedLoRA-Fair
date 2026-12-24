@@ -1,0 +1,34 @@
+# Shared pinned dependencies for FedLoRA-Fair (cross-platform)
+# Verified locally on Windows / Python 3.13.14 (CPU env) with `pip check`.
+# Do NOT put torch/torchvision here; use requirements-local-cpu.txt or
+# requirements-colab-gpu.txt so the CPU vs CUDA wheel source is explicit.
+
+# Official Meta Segment Anything (pinned Git commit — HEAD as of 2026-12-24)
+segment_anything @ git+https://github.com/facebookresearch/segment-anything.git@dca509fe793f601edb92606367a655c15ac00fdf
+
+# LoRA / Parameter-Efficient Fine-Tuning & Hugging Face stack
+peft==0.22.0
+accelerate==1.16.0
+transformers==5.27.1
+huggingface_hub==2.8.0
+safetensors==0.8.0
+tokenizers==0.23.3
+kernels==0.19.3
+
+# Core scientific / imaging / config utilities
+numpy==2.5.5
+pillow==13.0.0
+PyYAML==6.0.5
+tqdm==4.70.2
+packaging==26.4
+psutil==7.2.2
+
+# Transitive runtime dependencies verified via `pip freeze` + `pip check`
+filelock==4.6.1
+fsspec==2026.9.0
+Jinja2==3.1.6
+MarkupSafe==3.0.3
+mpmath==1.3.0
+networkx==3.7
+sympy==1.14.0
+typing_extensions==4.16.0

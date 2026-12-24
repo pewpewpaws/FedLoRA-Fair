@@ -1,19 +1,26 @@
 # Google Colab / Linux CUDA GPU environment
-# Target CUDA wheel index verified to host torch 2.16.0 & torchvision 0.29.2
-# (cp311-cp314 manylinux_2_28_x86_64) as of 2026-12-24:
-#   https://download.pytorch.org/whl/cu132
+# Reconciled with the actual Day 1 Google Colab Tesla T4 smoke-test run:
+#   Python 3.13.18, CUDA 13.0, GPU: Tesla T4 (14912.7 MB total VRAM)
+#   Run log: experiments/smoke_tests/d01-smoke-none-s0-20261224-183833.json
 #
-# NOTE: Pending live Google Colab GPU verification. If the allocated Colab VM's
-# NVIDIA driver supports an older CUDA max version than 13.2, record the actual
-# driver/CUDA/PyTorch versions printed by the notebook and update these pins in
-# Phase 6 to match the genuine executed GPU run.
+# Both wheels verified available on PyTorch's cu130 index for cp313 manylinux x86_64:
+#   https://download.pytorch.org/whl/cu130
+#
+# NOTE: Colab used its preinstalled CUDA-compatible PyTorch (2.14.1+cu130 /
+# torchvision 0.29.1+cu130) instead of the originally drafted cu132 (2.16.0) pins.
+#
+# KNOWN LIMITATION (pip check did NOT pass cleanly on Colab):
+# Installing requirements-base.txt onto Colab's global Python environment reported
+# dependency conflicts involving preinstalled `numba`, `datasets`, `numpy`,
+# `fsspec`, `huggingface-hub`, and missing `jedi`. The SAM ViT-B smoke test itself
+# completed with status "ok" because it does not import those conflicting packages.
 #
 # Install:
 #   pip install -r env/requirements-colab-gpu.txt
 
---extra-index-url https://download.pytorch.org/whl/cu132
+--extra-index-url https://download.pytorch.org/whl/cu130
 
-torch==2.16.0+cu132
-torchvision==0.29.2+cu132
+torch==2.14.1+cu130
+torchvision==0.29.1+cu130
 
 -r requirements-base.txt

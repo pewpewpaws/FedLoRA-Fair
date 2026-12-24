@@ -9,6 +9,8 @@
 ### Done (Local — pending push to GitHub)
 | ID | Owner | Task | Artifact |
 | :--- | :--- | :--- | :--- |
+| D1-I11-01 | Intern 11 | Read FedSCA, FedEx-LoRA, and q-FFL | `docs/day1_paper_notes.md` |
+| D1-I11-02 | Intern 11 | Start shared paper comparison table with first 3 rows | `docs/paper_comparison.md` |
 | D1-I12-01 | Intern 12 | Create repository layout and `data/` folders for all 6 sites | `configs/`, `data/`, `docs/`, `env/`, `experiments/`, `scripts/`, `src/`, `tests/` |
 | D1-I12-02 | Intern 12 | Write initial project `README.md` and `.gitignore` | `README.md`, `.gitignore` |
 | D1-I12-03 | Intern 12 | Draft Day 1 task board & GitHub Projects setup guide | `docs/task_board.md` |
@@ -21,8 +23,6 @@
 | :--- | :--- | :--- | :--- |
 | D1-I12-05 | Intern 12 | Push initial scaffold to `pewpewpaws/FedLoRA-Fair` & open live GitHub Projects board | GitHub (`main` + Projects) |
 | D1-I12-06 | Intern 12 | Download & verify the 6 prostate MRI site datasets (116 cases total) | `data/raw/<SITE>/` |
-| D1-I11-01 | Intern 11 | Read FedSCA, FedEx-LoRA, and q-FFL | `docs/` (paper notes) |
-| D1-I11-02 | Intern 11 | Start shared paper comparison table with first 3 rows | `docs/paper_comparison.md` |
 | D1-I13-01 | Intern 13 | Install PyTorch and pin environment dependencies | `env/` |
 | D1-I13-02 | Intern 13 | Load SAM ViT-B and run smoke test (<= 15 min) logging initial GPU memory | `experiments/smoke_tests/` |
 | D1-I14-01 | Intern 14 | Define standardized run-log format (settings, seed, code version, peak memory) | `experiments/runs/` or `src/evaluation/` |

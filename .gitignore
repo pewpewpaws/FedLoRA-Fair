@@ -1,0 +1,54 @@
+# Medical imaging & dataset files (keep raw/processed volumes out of Git)
+data/raw/*/*
+!data/raw/*/.gitkeep
+data/processed/*/*
+!data/processed/*/.gitkeep
+*.nii
+*.nii.gz
+*.mhd
+*.raw
+*.dcm
+*.nrrd
+*.h5
+*.hdf5
+*.npz
+*.zip
+*.tar
+*.tar.gz
+
+# Model checkpoints & weights
+checkpoints/
+weights/
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.bin
+
+# Experiment artifacts & local caches
+wandb/
+mlruns/
+tensorboard/
+*.tfevents*
+*.log
+.cache/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Notebooks & editors
+.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db

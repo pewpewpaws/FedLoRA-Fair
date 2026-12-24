@@ -1,0 +1,38 @@
+{
+  "is_template": true,
+  "run_id": "d00-template-none-s0-00000000-000000",
+  "day": 1,
+  "owner": "I4",
+  "status": "ok",
+  "error": null,
+  "git_commit": "0000000",
+  "git_dirty": false,
+  "method": "smoke",
+  "aggregation": "none",
+  "weighting_params": {},
+  "seed": 0,
+  "sites": [
+    "RUNMC"
+  ],
+  "budget": {
+    "rounds": 1,
+    "local_epochs": 1,
+    "batch_size": 1,
+    "max_steps": 50
+  },
+  "split_version": "smoke-only",
+  "is_test_eval": false,
+  "hardware": {
+    "gpu_name": "EXAMPLE_ONLY_NOT_A_REAL_RUN",
+    "vram_limit_mb": 8192,
+    "peak_vram_mb": null,
+    "platform": "local"
+  },
+  "duration_sec": 0,
+  "per_site_dice": null,
+  "avg_dice": null,
+  "worst_site_dice": null,
+  "artifact_paths": [],
+  "command": "python3 scripts/train.py --config configs/example.yaml --seed 0",
+  "notes": "TEMPLATE ONLY. Do not copy into experiments/runs/ or include in tables."
+}

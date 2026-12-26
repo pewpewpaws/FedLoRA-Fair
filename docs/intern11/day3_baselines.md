@@ -3,7 +3,7 @@
 - **Author / Role:** Anagha — Intern 11 (Research & Methods, Team 1)
 - **Date:** Day 3 (`2026-12-26`)
 - **Source notes:** [Project Diary (Anagha) — Google Doc](https://docs.google.com/document/d/1O3f-zOtphZTduN8kPuZCDponlVIrKgpBAnE5oAQ_J8Y/edit?tab=t.vve8u4hw4xjo) and the **Research & Methods** tab
-- **Related specs:** [`docs/run_log_spec.md`](run_log_spec.md) (`method` values: `fedavg_lora`, `ffa_lora`, `qffl_lora`, `loss_weighted`), [`docs/paper_comparison.md`](paper_comparison.md)
+- **Related specs:** [`docs/shared/run_log_spec.md`](../shared/run_log_spec.md) (`method` values: `fedavg_lora`, `ffa_lora`, `qffl_lora`, `loss_weighted`), [`docs/shared/paper_comparison.md`](../shared/paper_comparison.md)
 
 > **Important clarification on `FFA-style`:** In the Google Doc draft, `FFA-style` was briefly labeled *"a fairness-oriented baseline."* In the federated LoRA literature, **FFA-LoRA** (*Improving LoRA in Privacy-preserving Federated Learning*, Sun et al., ICLR 2024, [`arXiv:2403.12313`](https://arxiv.org/abs/2403.12313)) actually stands for **Federated Freeze-A LoRA** — it **freezes the randomly initialized matrix `A` and trains/aggregates only the zero-initialized matrix `B`**. It is an **adapter-aggregation control** (matching our Day 12 `A+B` vs. `B-only` ablation), **not** a fairness-reweighting objective. We record that correction here so our baselines and claims stay strictly accurate.
 

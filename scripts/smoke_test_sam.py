@@ -5,7 +5,7 @@ Runs a minimal forward inference pass on synthetic input using the official
 Meta SAM ViT-B pretrained checkpoint (``sam_vit_b_01ec64.pth``). Performs no
 training, no tuning, and touches no real or test dataset files.
 
-Always writes one immutable JSON run log following ``docs/run_log_spec.md`` to
+Always writes one immutable JSON run log following ``docs/shared/run_log_spec.md`` to
 ``experiments/smoke_tests/<run_id>.json`` — including on failure.
 """
 

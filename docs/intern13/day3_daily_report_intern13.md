@@ -16,11 +16,11 @@
 
 | Artifact | Path | Status |
 | :--- | :--- | :--- |
-| LoRA smoke-test script | [`scripts/smoke_test_lora.py`](../scripts/smoke_test_lora.py) | Committed (`c15aeff`) |
-| Google Colab Day 3 notebook | [`notebooks/colab_day3_lora.ipynb`](../notebooks/colab_day3_lora.ipynb) | Committed (`c15aeff`) |
-| Genuine Colab T4 run log (immutable) | [`experiments/smoke_tests/d03-smoke-none-s0-20261226-162511.json`](../experiments/smoke_tests/d03-smoke-none-s0-20261226-162511.json) | Verified & committed unchanged |
-| Day 3 daily report | [`docs/day3_daily_report_intern13.md`](day3_daily_report_intern13.md) | This document |
-| Day 1 baseline log (unmodified) | [`experiments/smoke_tests/d01-smoke-none-s0-20261224-183833.json`](../experiments/smoke_tests/d01-smoke-none-s0-20261224-183833.json) | Preserved untouched |
+| LoRA smoke-test script | [`scripts/smoke_test_lora.py`](../../scripts/smoke_test_lora.py) | Committed (`c15aeff`) |
+| Google Colab Day 3 notebook | [`notebooks/colab_day3_lora.ipynb`](../../notebooks/colab_day3_lora.ipynb) | Committed (`c15aeff`) |
+| Genuine Colab T4 run log (immutable) | [`experiments/smoke_tests/d03-smoke-none-s0-20261226-162511.json`](../../experiments/smoke_tests/d03-smoke-none-s0-20261226-162511.json) | Verified & committed unchanged |
+| Day 3 daily report | [`docs/intern13/day3_daily_report_intern13.md`](day3_daily_report_intern13.md) | This document |
+| Day 1 baseline log (unmodified) | [`experiments/smoke_tests/d01-smoke-none-s0-20261224-183833.json`](../../experiments/smoke_tests/d01-smoke-none-s0-20261224-183833.json) | Preserved untouched |
 | Colab `pip check` output | `experiments/smoke_tests/day3-pip-check.txt` | Kept **untracked** locally (conflicts transcribed verbatim in §5) |
 
 ---
@@ -71,7 +71,7 @@ Checkpoint verified outside Git (`/content/weights/sam_vit_b_01ec64.pth`):
 
 ## 4. Genuine Colab GPU Execution Results
 
-Source of truth: [`experiments/smoke_tests/d03-smoke-none-s0-20261226-162511.json`](../experiments/smoke_tests/d03-smoke-none-s0-20261226-162511.json)
+Source of truth: [`experiments/smoke_tests/d03-smoke-none-s0-20261226-162511.json`](../../experiments/smoke_tests/d03-smoke-none-s0-20261226-162511.json)
 
 - **Command:** `/usr/bin/python3 scripts/smoke_test_lora.py --checkpoint /content/weights/sam_vit_b_01ec64.pth`
 - **Status / Error:** `status = "ok"`, `error = null`

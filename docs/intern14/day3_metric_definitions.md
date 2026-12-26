@@ -3,7 +3,7 @@
 - **Author:** Intern 14 (Evaluation & Experiments, Team 1)
 - **Date:** Day 3 (`2026-12-26`)
 - **Status:** Draft v0.1 (pre-Gate 1, **not frozen** until Day 7 Analysis Plan v1)
-- **Related specs:** [`docs/run_log_spec.md`](run_log_spec.md), [`docs/day2_eval_paper_notes.md`](day2_eval_paper_notes.md) *(open PR #5)*, `docs/day3_baselines.md` *(open PR #7)*
+- **Related specs:** [`docs/shared/run_log_spec.md`](../shared/run_log_spec.md), [`docs/intern14/day2_eval_paper_notes.md`](day2_eval_paper_notes.md) *(open PR #5)*, [`docs/intern11/day3_baselines.md`](../intern11/day3_baselines.md) *(open PR #7)*
 
 > **Pre-Day-7 rule:** This document defines metrics only. I did not touch any test data and did not run any GPU experiment here. All thresholds marked `<TBD>` will be decided with Team 1 and the Mentor at **Day 4 (Gate 1)** and frozen on **Day 7 (Gate 2)**.
 
@@ -16,7 +16,7 @@ Every method is evaluated on the same patient-level splits, site list, compute b
 - **`fedavg_lora`** — plain averaging baseline.
 - **`qffl_lora`** — `q-FFL`-style fairness baseline.
 - **`loss_weighted`** — our validation-loss-weighted LoRA aggregation method.
-- **`ffa_lora` (`B-only` control)** — adapter-aggregation control (`A+B` vs. `B-only`, as clarified in PR #7's `docs/day3_baselines.md`).
+- **`ffa_lora` (`B-only` control)** — adapter-aggregation control (`A+B` vs. `B-only`, as clarified in PR #7's [`docs/intern11/day3_baselines.md`](../intern11/day3_baselines.md)).
 
 If time forces a cut, the minimum viable result covers `fedavg_lora`, `qffl_lora`, and `loss_weighted` on **at least 4 of the 6 sites** with **3 seeds each**.
 
@@ -24,7 +24,7 @@ If time forces a cut, the minimum viable result covers `fedavg_lora`, `qffl_lora
 
 ## 2. Core Primary Metrics
 
-These three metrics match the fields in [`docs/run_log_spec.md`](run_log_spec.md) and the fairness metric names used in `FL-MedSegBench` (`arXiv:2603.11659`).
+These three metrics match the fields in [`docs/shared/run_log_spec.md`](../shared/run_log_spec.md) and the fairness metric names used in `FL-MedSegBench` (`arXiv:2603.11659`).
 
 | Metric | Run-Log Field | Formula | Direction | Why We Use It |
 | :--- | :--- | :--- | :--- | :--- |

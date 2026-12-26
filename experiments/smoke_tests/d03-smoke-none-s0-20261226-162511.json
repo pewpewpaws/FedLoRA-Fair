@@ -1,0 +1,37 @@
+{
+  "run_id": "d03-smoke-none-s0-20261226-162511",
+  "day": 3,
+  "owner": "I3",
+  "status": "ok",
+  "error": null,
+  "git_commit": "c15aeff1338c51b8a19728eac0b589d9aa93b9da",
+  "git_dirty": false,
+  "method": "smoke",
+  "aggregation": "none",
+  "weighting_params": {},
+  "seed": 0,
+  "sites": [
+    "SYNTHETIC"
+  ],
+  "budget": {
+    "rounds": 0,
+    "local_epochs": 0,
+    "batch_size": 1,
+    "max_steps": 1
+  },
+  "split_version": "smoke-only",
+  "is_test_eval": false,
+  "hardware": {
+    "gpu_name": "Tesla T4",
+    "vram_limit_mb": 8192,
+    "peak_vram_mb": 3537.25,
+    "platform": "colab_t4"
+  },
+  "duration_sec": 11.916,
+  "per_site_dice": null,
+  "avg_dice": null,
+  "worst_site_dice": null,
+  "artifact_paths": [],
+  "command": "/usr/bin/python3 scripts/smoke_test_lora.py --checkpoint /content/weights/sam_vit_b_01ec64.pth",
+  "notes": "{\"alpha\": 4, \"below_limit\": true, \"checkpoint\": \"sam_vit_b_01ec64.pth\", \"checkpoint_sha256\": \"ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912\", \"cuda\": \"13.0\", \"dropout\": 0.0, \"frozen_unchanged\": true, \"grad_norm\": 0.0146588934, \"grad_norms\": {\"image_encoder.blocks.11.attn.qkv.lora_A.default.weight\": 0.0, \"image_encoder.blocks.11.attn.qkv.lora_B.default.weight\": 0.0146588935}, \"input_shape\": [1, 3, 1024, 1024], \"logits_shape\": [1, 1, 256, 256], \"loss\": 0.04692587, \"lr\": 0.0001, \"names\": [\"image_encoder.blocks.11.attn.qkv.lora_A.default.weight\", \"image_encoder.blocks.11.attn.qkv.lora_B.default.weight\"], \"optimizer\": \"AdamW\", \"precision\": \"fp32\", \"rank\": 4, \"reserved\": 3894.0, \"target\": \"blocks.11.attn.qkv\", \"total\": 93747760, \"total_vram_mb\": 14912.69, \"trainable\": 12288, \"unchanged\": [\"image_encoder.blocks.11.attn.qkv.lora_A.default.weight\"], \"updated\": [\"image_encoder.blocks.11.attn.qkv.lora_B.default.weight\"], \"versions\": {\"Pillow\": \"13.0.0\", \"PyYAML\": \"6.0.5\", \"accelerate\": \"1.16.0\", \"huggingface-hub\": \"2.8.0\", \"numpy\": \"2.5.5\", \"peft\": \"0.22.0\", \"python\": \"3.13.18\", \"safetensors\": \"0.8.0\", \"sam_revision\": \"dca509fe793f601edb92606367a655c15ac00fdf\", \"segment-anything\": \"1.0\", \"torch\": \"2.14.1+cu130\", \"torchvision\": \"0.29.1+cu130\", \"transformers\": \"5.27.1\"}}"
+}

@@ -6,7 +6,7 @@
 - **Keep failed runs** with `"status": "failed"` and an `"error"` message.
 - **Never commit** model checkpoints (`*.pth`, `*.pt`, `*.safetensors`), MRI scans, or raw data to git.
 - Template format (not a real run): [example_run.template.json](examples/example_run.template.json).
-- Full schema & rules: [run_log_spec.md](../docs/run_log_spec.md).
+- Full schema & rules: [run_log_spec.md](../docs/shared/run_log_spec.md).
 
 Validate before opening a PR:
 

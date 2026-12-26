@@ -9,11 +9,11 @@
 ### Done (Local — pending push to GitHub)
 | ID | Owner | Task | Artifact |
 | :--- | :--- | :--- | :--- |
-| D1-I11-01 | Intern 11 | Read FedSCA, FedEx-LoRA, and q-FFL | `docs/day1_paper_notes.md` |
-| D1-I11-02 | Intern 11 | Start shared paper comparison table with first 3 rows | `docs/paper_comparison.md` |
+| D1-I11-01 | Intern 11 | Read FedSCA, FedEx-LoRA, and q-FFL | `docs/intern11/day1_paper_notes.md` |
+| D1-I11-02 | Intern 11 | Start shared paper comparison table with first 3 rows | `docs/shared/paper_comparison.md` |
 | D1-I12-01 | Intern 12 | Create repository layout and `data/` folders for all 6 sites | `configs/`, `data/`, `docs/`, `env/`, `experiments/`, `scripts/`, `src/`, `tests/` |
 | D1-I12-02 | Intern 12 | Write initial project `README.md` and `.gitignore` | `README.md`, `.gitignore` |
-| D1-I12-03 | Intern 12 | Draft Day 1 task board & GitHub Projects setup guide | `docs/task_board.md` |
+| D1-I12-03 | Intern 12 | Draft Day 1 task board & GitHub Projects setup guide | `docs/shared/task_board.md` |
 | D1-I12-04 | Intern 12 | Locate sources & record metadata for the 6 prostate MRI sites | `data/README.md`, `data/metadata/site_manifest.csv` |
 | D1-I12-07 | Intern 12 | Add & test dataset verification and deterministic split scripts | `scripts/verify_dataset.py`, `scripts/create_splits.py` |
 | D1-I12-08 | Intern 12 | Verify DOIs, licenses, access status & write BibTeX citations | `data/CITATIONS.md` |

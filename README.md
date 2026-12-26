@@ -31,9 +31,15 @@ FedLoRA-Fair/
 │   │   └── HK/
 │   └── splits/             # Reproducible per-site train/val/test split manifests
 ├── docs/
-│   ├── day1_paper_notes.md # Day 1 reading notes on FedSCA, FedEx-LoRA, q-FFL (Intern 11)
-│   ├── paper_comparison.md # Shared paper comparison table (started with first 3 rows)
-│   └── task_board.md       # Day 1 task board snapshot & GitHub Projects setup
+│   ├── README.md           # Documentation folder layout & rules
+│   ├── shared/             # Team-wide specs & trackers
+│   │   ├── paper_comparison.md # Shared paper comparison table
+│   │   ├── run_log_spec.md     # Standardized JSON run-log format (Intern 14)
+│   │   └── task_board.md       # Task board snapshot & GitHub Projects setup (Intern 12)
+│   ├── intern11/           # Intern 11 — Research & Methods
+│   ├── intern12/           # Intern 12 — Data & Splits
+│   ├── intern13/           # Intern 13 — Model & Federation
+│   └── intern14/           # Intern 14 — Evaluation & Experiments
 ├── env/                    # Pinned environment files (Intern 13)
 ├── experiments/
 │   ├── smoke_tests/        # Short smoke-test logs & GPU memory checks (Intern 13)
@@ -65,9 +71,9 @@ Stand-up lead: **Intern 11**
 ### Day 1 Hand-in Checklist
 - [x] Initial repository layout & `data/` folders (Intern 12)
 - [x] Initial `README.md` (Intern 12)
-- [x] Draft task board & GitHub Projects guide in `docs/task_board.md` (Intern 12 — *live GitHub board still needs to be created on GitHub*)
+- [x] Draft task board & GitHub Projects guide in `docs/shared/task_board.md` (Intern 12 — *live GitHub board still needs to be created on GitHub*)
 - [x] Initial dataset catalog & metadata manifest for the 6 prostate MRI sites in `data/README.md` & `data/metadata/site_manifest.csv` (Intern 12 — *downloads pending*)
-- [x] First 3 paper comparison table rows in `docs/paper_comparison.md` & notes in `docs/day1_paper_notes.md` (Intern 11)
+- [x] First 3 paper comparison table rows in `docs/shared/paper_comparison.md` & notes in `docs/intern11/day1_paper_notes.md` (Intern 11)
 - [ ] Pinned environment dependencies in `env/` (Intern 13)
 - [ ] SAM ViT-B smoke-test log with initial GPU memory in `experiments/smoke_tests/` (Intern 13)
 - [ ] Standardized run-log format & `.github/` issue/PR templates (Intern 14)

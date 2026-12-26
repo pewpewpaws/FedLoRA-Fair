@@ -3,7 +3,7 @@
 - **Author / Role:** Anagha — Intern 11 (Research & Methods, Team 1)
 - **Date:** Day 1 (2026-12-24)
 - **Source notes:** [Project Diary (Anagha) — Google Doc](https://docs.google.com/document/d/1O3f-zOtphZTduN8kPuZCDponlVIrKgpBAnE5oAQ_J8Y/edit?tab=t.vve8u4hw4xjo)
-- **Companion table:** [`docs/paper_comparison.md`](paper_comparison.md)
+- **Companion table:** [`docs/shared/paper_comparison.md`](../shared/paper_comparison.md)
 
 > **Honesty & verification note:** Citations, author lists, years, venues, and DOIs below were verified against **arXiv**, **ACL Anthology**, and **OpenReview** on **2026-12-24**. No quantitative benchmark numbers are quoted here because full-PDF checking is scheduled for Day 2.
 
@@ -82,4 +82,4 @@ We aim to segment the prostate gland in T2-weighted MRI scans across **6 hospita
 1. Check the full **FedSCA** PDF to confirm which exact medical segmentation datasets and foundation models it evaluates, and whether any of our 6 prostate MRI sites overlap.
 2. Read **FedSA-LoRA** and **FFA-LoRA** (for Day 3 baseline selection and Day 4 Gate 1 gap statement).
 3. Record exact aggregation equations and check whether `q-FFL`-style weighting should use training loss or validation loss in our fair comparison baseline.
-4. Expand [`docs/paper_comparison.md`](paper_comparison.md) toward ≥ 12 team papers (≥ 8 from 2024–2026).
+4. Expand [`docs/shared/paper_comparison.md`](../shared/paper_comparison.md) toward ≥ 12 team papers (≥ 8 from 2024–2026).

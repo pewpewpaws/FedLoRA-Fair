@@ -4,7 +4,7 @@
 Injects a single LoRA adapter on ``image_encoder.blocks.11.attn.qkv`` using
 PEFT, verifies trainable adapter parameters vs. frozen base parameters, runs
 one synthetic forward/backward/AdamW step on CUDA under an 8192 MB cap, and
-always writes one immutable JSON run log following ``docs/run_log_spec.md``.
+always writes one immutable JSON run log following ``docs/shared/run_log_spec.md``.
 
 Must be run from a clean Git checkout. Performs no hyperparameter tuning and
 uses no real or test dataset files.

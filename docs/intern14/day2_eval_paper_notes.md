@@ -2,7 +2,7 @@
 
 - **Author:** Intern 14 (Evaluation & Experiments, Team 1)
 - **Date:** Day 2 (2026-12-25)
-- **Companion table:** [`docs/paper_comparison.md`](paper_comparison.md)
+- **Companion table:** [`docs/shared/paper_comparison.md`](../shared/paper_comparison.md)
 
 > **Verification note:** I verified every title, author list, year, venue, DOI, and link on 2026-12-25 via arXiv, Nature/PubMed, IEEE/Semantic Scholar, HAL/ORCID, and Cornell URLs. I did not copy unverified benchmark tables. Check exact numbers inside each full PDF before you quote them in the proposal. Note that source #5 is a technical primer PDF, not a peer-reviewed paper.
 

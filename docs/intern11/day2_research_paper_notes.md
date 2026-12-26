@@ -3,8 +3,8 @@
 - **Author / Role:** Anagha — Intern 11 (Research & Methods, Team 1)
 - **Date:** Day 2 (`2026-12-25` / uploaded `2026-12-26`)
 - **Source notes:** [Project Diary (Anagha) — Google Doc](https://docs.google.com/document/d/1O3f-zOtphZTduN8kPuZCDponlVIrKgpBAnE5oAQ_J8Y/edit?tab=t.vve8u4hw4xjo) and the **Research & Methods** tab
-- **Companion table:** [`docs/paper_comparison.md`](paper_comparison.md)
-- **Day 3 baselines:** [`docs/day3_baselines.md`](day3_baselines.md)
+- **Companion table:** [`docs/shared/paper_comparison.md`](../shared/paper_comparison.md)
+- **Day 3 baselines:** [`docs/intern11/day3_baselines.md`](day3_baselines.md)
 
 > **Honesty & verification note:** All citations, author lists, years, venues, and DOIs/links below were verified against **arXiv**, **MICCAI**, **IEEE**, and **OpenReview** on **2026-12-26**. Unproven `"state-of-the-art"` or `"novel"` claims are omitted. Exact benchmark metrics are not copied unless verified directly from the paper PDF.
 
@@ -15,11 +15,11 @@
 | Paper | Already in Repo? | Status in This PR |
 | :--- | :--- | :--- |
 | **FLAP-SAM** (*Asokan et al., 2024*) | Covered in open PR #6 (`feat/intern13-day2-literature-review`) | Cross-referenced below (no duplicate row added to `paper_comparison.md` to avoid double-counting once PR #6 merges). |
-| **Fed-LWR** (*Yan et al., MICCAI 2024*) | New | Added to `docs/paper_comparison.md`. |
+| **Fed-LWR** (*Yan et al., MICCAI 2024*) | New | Added to `docs/shared/paper_comparison.md`. |
 | **FedSCA** (*Zhang et al., arXiv 2025*) | Already **Row #3** on `main` (Day 1, PR #3) | Cross-referenced below (no duplicate row). |
-| **FairFedMed / FairLoRA** (*Li et al., 2025*) | New | Added to `docs/paper_comparison.md`. |
+| **FairFedMed / FairLoRA** (*Li et al., 2025*) | New | Added to `docs/shared/paper_comparison.md`. |
 
-*(Note: For Day 3 baseline selection, **FFA-LoRA** by Sun et al., ICLR 2024, is also added as a new verified row in `docs/paper_comparison.md`.)*
+*(Note: For Day 3 baseline selection, **FFA-LoRA** by Sun et al., ICLR 2024, is also added as a new verified row in `docs/shared/paper_comparison.md`.)*
 
 ---
 
@@ -66,7 +66,7 @@
 - **Year / Venue:** 2025 (arXiv preprint, March 2025)
 - **Identifier / Link:** [arXiv:2503.15390](https://arxiv.org/abs/2503.15390) · DOI: `10.48550/arXiv.2503.15390`
 
-See [`docs/day1_paper_notes.md`](day1_paper_notes.md) for the full Day 1 summary. In short, FedSCA combines local PEFT, partial low-level adapter transmission, and **similarity-guided collaborative aggregation (SGCA)** to handle non-IID heterogeneity across hospitals — distinct from up-weighting higher-loss sites by validation loss.
+See [`docs/intern11/day1_paper_notes.md`](day1_paper_notes.md) for the full Day 1 summary. In short, FedSCA combines local PEFT, partial low-level adapter transmission, and **similarity-guided collaborative aggregation (SGCA)** to handle non-IID heterogeneity across hospitals — distinct from up-weighting higher-loss sites by validation loss.
 
 ---
 
@@ -96,4 +96,4 @@ See [`docs/day1_paper_notes.md`](day1_paper_notes.md) for the full Day 1 summary
 2. **Exactness vs. weighting:** Between `FedEx-LoRA` (residual correction), `FLAP-SAM` (`ΔW = BA` + SVD re-factorization), and `FFA-LoRA` (freeze `A`, aggregate `B`), which combining rule isolates **loss-based weighting** most cleanly?
 3. **Training vs. validation loss:** For the `q-FFL`-style baseline and our custom weighting rule, should client weights use local training loss or held-out validation loss (ensuring zero test-set leakage before Day 7)?
 4. **Full-PDF verification for Fed-LWR & FedSCA:** Check exact prostate MRI dataset overlap (if any) and split protocols before drafting the Gate 1 gap statement on Day 4.
-5. **Reconciling team comparison table rows:** Open PR #5 (Intern 14) and PR #6 (Intern 13) also add rows to `docs/paper_comparison.md`; confirm unique count and final row numbering once all Day 2 PRs merge.
+5. **Reconciling team comparison table rows:** Open PR #5 (Intern 14) and PR #6 (Intern 13) also add rows to `docs/shared/paper_comparison.md`; confirm unique count and final row numbering once all Day 2 PRs merge.

@@ -68,15 +68,21 @@ Stand-up lead: **Intern 11**
 | **Intern 13** | Model & Federation | Install PyTorch, pin environment dependencies, load SAM ViT-B, run smoke test (<= 15 min) logging initial GPU memory. |
 | **Intern 14** | Evaluation & Experiments | Define standardized run-log format (settings, seed, code version, peak memory) and add GitHub issue/PR templates (`.github/`). |
 
-### Day 1 Hand-in Checklist
-- [x] Initial repository layout & `data/` folders (Intern 12)
-- [x] Initial `README.md` (Intern 12)
-- [x] Draft task board & GitHub Projects guide in `docs/shared/task_board.md` (Intern 12 — *live GitHub board still needs to be created on GitHub*)
-- [x] Initial dataset catalog & metadata manifest for the 6 prostate MRI sites in `data/README.md` & `data/metadata/site_manifest.csv` (Intern 12 — *downloads pending*)
-- [x] First 3 paper comparison table rows in `docs/shared/paper_comparison.md` & notes in `docs/intern11/day1_paper_notes.md` (Intern 11)
-- [ ] Pinned environment dependencies in `env/` (Intern 13)
-- [ ] SAM ViT-B smoke-test log with initial GPU memory in `experiments/smoke_tests/` (Intern 13)
-- [ ] Standardized run-log format & `.github/` issue/PR templates (Intern 14)
+### Day 1 Hand-in Checklist (Updated by Week 1 Secretary — Day 4)
+- [x] Initial repository layout & `data/` folders (Intern 12 — PR #1 merged)
+- [x] Initial `README.md` (Intern 12 — PR #1 merged)
+- [x] Draft task board & GitHub Projects guide in `docs/shared/task_board.md` (Intern 12 — PR #1 merged; *live GitHub Projects board still needs to be created on GitHub*)
+- [x] Initial dataset catalog, verified citations & metadata manifest in `data/README.md`, `data/CITATIONS.md`, `data/metadata/site_manifest.csv` (Intern 12 — PR #1 merged; *downloads & audit in progress — see `docs/intern12/`*)
+- [x] First 3 paper comparison table rows in `docs/shared/paper_comparison.md` & notes in `docs/intern11/day1_paper_notes.md` (Intern 11 — PR #3 merged; Days 2–3 PR #7 merged)
+- [x] Pinned environment dependencies in `env/` (Intern 13 — PR #4 merged)
+- [x] SAM ViT-B smoke-test log with initial GPU memory in `experiments/smoke_tests/` (Intern 13 — Day 1 PR #4 & Day 3 LoRA PR #8 merged)
+- [x] Standardized run-log format (`docs/shared/run_log_spec.md`, `scripts/validate_logs.py`) & `.github/` issue/PR templates (Intern 14 — PR #2 merged; Days 2–3 PR #11 merged)
+
+### Current Open Items (Day 4 — Gate 1)
+- **I1 (Research & Methods):** Add `FedSA-LoRA` comparison details and draft 1-page Gate 1 gap statement + falsifiable hypothesis.
+- **I2 (Data & Splits / Wk 1 Sec):** Sync Day 2–3 docs + manifest (this PR), open Gate 1 data/split flaw issue, and audit the 5 open sites (97 cases) pending Mentor decision on `I2CVB` / `SAML` bundle & split scheme.
+- **I3 (Model & Federation):** Fix legacy doc paths in open **PR #6** (moved in PR #10 to `docs/intern13/` & `docs/shared/`), open Gate 1 flaw issue, and review I4's **PR #12**.
+- **I4 (Evaluation & Experiments):** Open **PR #12** (Day 4 Gate 1 decision criteria) awaiting review by I3.
 
 ---
 
@@ -90,7 +96,7 @@ See [`data/README.md`](data/README.md) for source links, scanner characteristics
 
 ## Getting Started (Data & Splits)
 
-1. Install Git (if not already installed) and initialize/push this repository to `https://github.com/pewpewpaws/FedLoRA-Fair.git`.
-2. Review [`data/README.md`](data/README.md) and download the 6 prostate MRI site datasets into `data/raw/<SITE>/`.
-3. Update the `status` and `local_path` columns in [`data/metadata/site_manifest.csv`](data/metadata/site_manifest.csv) as each site is verified locally.
-4. Wait for Intern 13's pinned environment file in `env/` before running training or smoke-test scripts.
+1. Clone `https://github.com/pewpewpaws/FedLoRA-Fair.git` (repo is live; branch off `main` and open a PR — do not push directly to `main`).
+2. Review [`data/README.md`](data/README.md), [`data/CITATIONS.md`](data/CITATIONS.md), and [`docs/intern12/day3_license_and_case_log.md`](docs/intern12/day3_license_and_case_log.md) before downloading data into `data/raw/<SITE>/` (or an external drive with sufficient free space).
+3. Update `verified_cases` and `status` in [`data/metadata/site_manifest.csv`](data/metadata/site_manifest.csv) as each site is verified locally with `scripts/verify_dataset.py`.
+4. See [`env/README.md`](env/README.md) for Intern 13's pinned Colab GPU and local CPU environments.

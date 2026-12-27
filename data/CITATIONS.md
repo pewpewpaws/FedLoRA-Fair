@@ -34,6 +34,12 @@ All DOIs, author lists, years, access statuses, and licenses below were verified
    - Note that the SAML page lists **FedDG (CVPR 2021)** as its requested citation, while the SAML GitHub README requests citing **SAML (MICCAI 2020)**. Cite **both** plus all three upstream primary sources.
    - Because I2CVB's original Zenodo records are marked **restricted**, confirm with your lab/advisor whether direct access approval on Zenodo is required before using the repackaged Site C data.
 4. **TCIA pages:** Legacy `wiki.cancerimagingarchive.net/display/Public/ISBI-MR-PROSTATE-2013` returns `404`. Always use the current `www.cancerimagingarchive.net` URLs recorded in [`data/README.md`](README.md).
+5. **Cross-archive patient overlap risk (`RUNMC` vs. `PROMISE12`):** Both `Prostate-3T` (`RUNMC`, 64 upstream patients on TCIA NBIA API) and `PROMISE12` include T2-weighted prostate MRI scans contributed by Radboud University Nijmegen Medical Centre. Always audit for duplicate/overlapping patients before freezing splits.
+6. **Live API verification update (`2026-12-26` / `2026-12-27`):**
+   - `Prostate-3T` (TCIA NBIA API): **64** patients / **64** axial T2w series (`283.9 MB`).
+   - `PROSTATE-DIAGNOSIS` (TCIA NBIA API): **92** patients total / **368** series (`5,702.5 MB`), including **93** axial T2w candidates across **91** patients (`971.4 MB`).
+   - `I2CVB` (Zenodo `162228` / `162231`): `access_right: restricted`, `files: 0` publicly exposed, `access_conditions` blank/unstated; `https://i2cvb.github.io/data/prostate-benchmark.tar.gz` returns `404`.
+   - `SAML` Google Drive bundle (`Processed_data_nii.zip`): `1.5 GB`, large-file interstitial page (`200 text/html`), **no license stated on dataset page or GitHub README**.
 
 ---
 

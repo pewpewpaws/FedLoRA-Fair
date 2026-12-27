@@ -40,15 +40,24 @@
 | **RUNMC** | A | Radboud Univ. Nijmegen Medical Centre | 3.0 T / Siemens | **64** (`Prostate-3T`) | **30** | `0` *(pending download)* | `<TBD>` | `<TBD>` |
 | **BMC** | B | Boston Medical Center | 1.5 T / Philips | **92** (`PROSTATE-DIAGNOSIS`) | **30** | `0` *(pending download)* | `<TBD>` | `<TBD>` |
 | **I2CVB** | C | HCRUDB / I2CVB | 3.0 T / Siemens | Restricted (`files=0`) | **19** | `0` *(blocked / pending Mentor)* | `<TBD>` | `<TBD>` |
-| **UCL** | D | University College London | 1.5 & 3.0 T / Siemens | In PROMISE12 zip | **13** | `0` *(downloading to `D:\`)* | `<TBD>` | `<TBD>` |
-| **BIDMC** | E | Beth Israel Deaconess Medical Center | 3.0 T / GE | In PROMISE12 zip | **12** | `0` *(downloading to `D:\`)* | `<TBD>` | `<TBD>` |
-| **HK** | F | Haukeland University Hospital | 1.5 T / Siemens | In PROMISE12 zip | **12** | `0` *(downloading to `D:\`)* | `<TBD>` | `<TBD>` |
+| **UCL** | D | University College London | 1.5 & 3.0 T / Siemens | In PROMISE12 zip (50 total paired) | **13** | `0` *(flat `Case00..Case49`, no site CSV)* | Verified present (`0.273–0.75 × 0.273–0.75 × 2.20–4.00 mm` across zip) | Verified binary `[0, 1]` |
+| **BIDMC** | E | Beth Israel Deaconess Medical Center | 3.0 T / GE | In PROMISE12 zip (50 total paired) | **12** | `0` *(flat `Case00..Case49`, no site CSV)* | Verified present (see above) | Verified binary `[0, 1]` |
+| **HK** | F | Haukeland University Hospital | 1.5 T / Siemens | In PROMISE12 zip (50 total paired) | **12** | `0` *(flat `Case00..Case49`, no site CSV)* | Verified present (see above) | Verified binary `[0, 1]` |
 | **Total (6 sites)** | — | — | — | — | **116** | `0` | — | — |
 | **Total (5 open sites, excl. I2CVB)** | — | — | — | — | **97** | `0` | — | — |
 
 ---
 
 ## 3. Patient-Overlap & Leakage Risk (`RUNMC` vs. `PROMISE12`)
+
+### Verified Local `PROMISE12` Audit (`D:\FedLoRA-Fair-Data\raw\PROMISE12`, `2026-12-27`)
+- **Archive integrity:** `training_data.zip` (`308.67 MB`), **MD5 verified OK** (`f6d23994117c989daf07e5291edd0aea`).
+- **Counts & pairing:** **50 paired 3D volumes** (`100 .mhd` + `100 .raw`; `Case00..Case49`; `0` unpaired images/masks).
+- **No site-label CSV inside zip:** `training_data.zip` contains **only** `.mhd`/`.raw` files — no file mapping `Case00..Case49` to `RUNMC` / `BIDMC` / `HK` / `UCL`. Per-site `verified_cases` remains `0` until an authoritative site-ID mapping is verified (do **not** guess).
+- **Voxel spacing (`ElementSpacing`):** Present in **50 / 50 cases** (`0` missing): `x = [0.273438, 0.75] mm`, `y = [0.273435, 0.75] mm`, `z = [2.19994, 4.00001] mm` → **`HD95` is physically feasible** for PROMISE12 cases (still `<TBD>` for `RUNMC`, `BMC`, `I2CVB`).
+- **Geometry & orientation:** `19` unique `DimSize` tuples and `28` unique `TransformMatrix` orientations (oblique scans exist — handle orientation explicitly before slicing).
+- **Mask label encoding:** **Strictly binary `["0", "1"]`** (whole-gland prostate) across **50 / 50 masks** (`0` non-binary masks).
+- **Deduplication readiness:** Per-case raw-image SHA-256 hashes saved locally outside Git at `D:\FedLoRA-Fair-Data\audits\promise12_audit.json`.
 
 - **High-priority risk:** Both **`RUNMC`** (`Prostate-3T`, NCI-ISBI 2013) and **`PROMISE12`** include T2-weighted prostate MRI scans originally acquired at **Radboud University Nijmegen Medical Centre** (Netherlands).
 - **Why this matters:** Combining `RUNMC` and `PROMISE12` without deduplicating patients can leak the same patient across sites or across `train` and `test` — inflating evaluation scores and invalidating cross-site fairness claims.

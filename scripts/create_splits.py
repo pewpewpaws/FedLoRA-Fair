@@ -11,11 +11,19 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import re
 import sys
 from pathlib import Path
 from typing import Dict, List
 
 from verify_dataset import load_manifest, scan_site_dir
+
+SLICE_NAME_RE = re.compile(r"(?:^|[_\-.])(slice|slc|z)[_\-.]?\d+(?:$|[_\-.])", re.IGNORECASE)
+
+
+def find_presliced_ids(case_ids: List[str]) -> List[str]:
+    """Return case IDs that look like pre-sliced 2D files rather than 3D volumes."""
+    return [cid for cid in case_ids if SLICE_NAME_RE.search(cid)]
 
 
 def split_cases(
@@ -88,6 +96,11 @@ def main() -> int:
     parser.add_argument("--train-ratio", type=float, default=0.70)
     parser.add_argument("--val-ratio", type=float, default=0.15)
     parser.add_argument("--allow-partial", action="store_true", help="Write splits even if some sites are empty.")
+    parser.add_argument(
+        "--allow-slice-names",
+        action="store_true",
+        help="Bypass the pre-sliced 2D filename leakage guard (not recommended).",
+    )
     args = parser.parse_args()
 
     if args.train_ratio <= 0 or args.val_ratio < 0 or (args.train_ratio + args.val_ratio) >= 1.0:
@@ -110,11 +123,25 @@ def main() -> int:
     all_site_codes = [r["site_code"] for r in rows]
     total_paired = 0
     empty_sites: List[str] = []
+    seen_case_sites: Dict[str, List[str]] = {}
 
     for idx, row in enumerate(rows):
         site = row["site_code"]
         images, masks = scan_site_dir(args.data_dir / site)
         paired = sorted(set(images.keys()) & set(masks.keys()))
+        if not args.allow_slice_names:
+            suspected = find_presliced_ids(paired)
+            if suspected:
+                sample = ", ".join(suspected[:5])
+                print(
+                    f"ERROR: Site '{site}' contains filenames that look pre-sliced ({sample}). "
+                    "Split strictly by 3D patient/volume ID BEFORE slicing to prevent patient leakage "
+                    "(or pass --allow-slice-names if verified false positive).",
+                    file=sys.stderr,
+                )
+                return 2
+        for cid in paired:
+            seen_case_sites.setdefault(cid, []).append(site)
         if not paired:
             empty_sites.append(site)
         total_paired += len(paired)
@@ -128,6 +155,15 @@ def main() -> int:
                 for k, v in site_splits.items()
             },
         }
+
+    cross_site_dups = {cid: sites for cid, sites in seen_case_sites.items() if len(sites) > 1}
+    if cross_site_dups:
+        print(
+            f"WARNING: {len(cross_site_dups)} case_id(s) appear in multiple site folders "
+            f"(sample: {list(cross_site_dups.items())[:5]}). Verify zero cross-site patient overlap "
+            "before freezing splits.",
+            file=sys.stderr,
+        )
 
     if total_paired == 0 or (empty_sites and not args.allow_partial):
         print(

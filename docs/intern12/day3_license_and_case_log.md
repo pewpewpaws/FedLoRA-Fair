@@ -77,7 +77,10 @@
 
 ---
 
-## 5. Pending Mentor Decisions (Gate 1 — Day 4)
-1. **Dataset scope:** Lock **5 open sites (97 cases)** vs. requesting Zenodo access for `I2CVB` vs. using the repackaged `SAML` Google Drive bundle (unstated license, full citations).
-2. **Split scheme:** **5-fold patient-level CV** (recommended to fix `n_test = 2`) vs. `70/15/15` vs. Leave-One-Site-Out (`LOSO`).
-3. **Target image resolution & preprocessing:** Needed from **I3** before implementing `src/data/` and confirming whether `HD95` is feasible (depends on verified voxel spacing across all included sites).
+## 5. Pending Mentor Decisions & Open Gate 1 Issues
+1. **Issue #17 — 6 Open-Licensed Sites Requirement (no `SAML` bundle for `I2CVB`):**
+   - Team requires **6 open-licensed sites** (do **not** drop to 5 or pull `I2CVB` from the unstated-license `SAML` Google Drive bundle).
+   - **Recommended candidate (verified via Zenodo API `2026-12-28`):** **Krakow / Jagiellonian — Ultragen** (`https://doi.org/10.5281/zenodo.7676958`): `access=open`, `license=cc-by-4.0`, `prostate_dataset.zip` (**`476.78 MiB`**, `md5:c2816970799e118ae245f0cf8ea5a708`), distinct institution (no Radboud overlap).
+   - **Backup candidate (verified via Zenodo API `2026-12-28`):** **UDE-prostate** (`https://doi.org/10.5281/zenodo.12817071`): `access=open`, `license=other-open`, `40` files.
+2. **Issue #13 — Split scheme:** **5-fold patient-level CV** (recommended to fix `n_test = 2` on `UCL`/`BIDMC`/`HK`) vs. `70/15/15` vs. Leave-One-Site-Out (`LOSO`).
+3. **Issue #18 & PR #19 — Target image resolution, memory feasibility & preprocessing:** Needed from **I3** before implementing `src/data/` and confirming whether `HD95` is feasible across all 6 final sites.

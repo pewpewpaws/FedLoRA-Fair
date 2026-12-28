@@ -78,11 +78,12 @@ Stand-up lead: **Intern 11**
 - [x] SAM ViT-B smoke-test log with initial GPU memory in `experiments/smoke_tests/` (Intern 13 — Day 1 PR #4 & Day 3 LoRA PR #8 merged)
 - [x] Standardized run-log format (`docs/shared/run_log_spec.md`, `scripts/validate_logs.py`) & `.github/` issue/PR templates (Intern 14 — PR #2 merged; Days 2–3 PR #11 merged)
 
-### Current Open Items (Day 4 — Gate 1)
+### Current Open Items (Updated 2026-12-28 — Gate 1)
+- **Merged on `main` (`383ce94`):** PRs `#1–#4`, `#7–#8`, `#10–#12`, `#14`, and `#16` (`18 / 12` unique papers + `1` primer in `docs/shared/paper_comparison.md`).
 - **I1 (Research & Methods):** Add `FedSA-LoRA` comparison details and draft 1-page Gate 1 gap statement + falsifiable hypothesis.
-- **I2 (Data & Splits / Wk 1 Sec):** Sync Day 2–3 docs + manifest (this PR), open Gate 1 data/split flaw issue, and audit the 5 open sites (97 cases) pending Mentor decision on `I2CVB` / `SAML` bundle & split scheme.
-- **I3 (Model & Federation):** Fix legacy doc paths in open **PR #6** (moved in PR #10 to `docs/intern13/` & `docs/shared/`), open Gate 1 flaw issue, and review I4's **PR #12**.
-- **I4 (Evaluation & Experiments):** Open **PR #12** (Day 4 Gate 1 decision criteria) awaiting review by I3.
+- **I2 (Data & Splits / Wk 1 Sec):** Review I3's open **PR #19** (Review Ring `I2 → I3`); resolve `PROMISE12` site-ID mapping & Radboud dedup; download/audit `RUNMC`, `BMC`, and approved open 6th site (**Issue #17** — candidate: Krakow `zenodo.7676958`, `CC BY 4.0`). Open **Issue #13** tracks `n_test = 2` under `70/15/15`.
+- **I3 (Model & Federation):** Open **PR #19** (Day 4 Gate 1 memory risk) awaiting **I2** review; open **Issue #18** (single-block smoke test vs. full FL `8,192 MB` memory feasibility).
+- **I4 (Evaluation & Experiments):** **PR #12** merged; open **Issue #17** tracking the **6 open-licensed sites** requirement (no `I2CVB` / no `SAML` GDrive bundle).
 
 ---
 

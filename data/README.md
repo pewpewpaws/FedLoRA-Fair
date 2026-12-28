@@ -12,13 +12,15 @@ FedLoRA-Fair uses the standard **6-site T2-weighted prostate MRI segmentation be
 
 | Site Code | Domain | Institution | Source Benchmark | Cases | Field Strength | Scanner Vendor | Status |
 | :--- | :---: | :--- | :--- | :---: | :---: | :--- | :--- |
-| **RUNMC** | A | Radboud University Nijmegen Medical Centre | NCI-ISBI 2013 | 30 | 3.0 T | Siemens | Located — not downloaded |
-| **BMC** | B | Boston Medical Center | NCI-ISBI 2013 | 30 | 1.5 T | Philips | Located — not downloaded |
-| **I2CVB** | C | Initiative for Collaborative Computer Vision Benchmarking (HCRUDB) | I2CVB | 19 | 3.0 T | Siemens | Located — not downloaded |
-| **UCL** | D | University College London | PROMISE12 | 13 | 1.5 T & 3.0 T | Siemens | Located — not downloaded |
-| **BIDMC** | E | Beth Israel Deaconess Medical Center | PROMISE12 | 12 | 3.0 T | GE | Located — not downloaded |
-| **HK** | F | Haukeland University Hospital | PROMISE12 | 12 | 1.5 T | Siemens | Located — not downloaded |
-| **Total** | — | — | — | **116** | — | — | — |
+| **RUNMC** | A | Radboud University Nijmegen Medical Centre | NCI-ISBI 2013 / `Prostate-3T` | 30 | 3.0 T | Siemens | Open (`CC BY 3.0`) — verified via NBIA API (`64` patients), not downloaded |
+| **BMC** | B | Boston Medical Center | NCI-ISBI 2013 / `PROSTATE-DIAGNOSIS` | 30 | 1.5 T | Philips | Open (`CC BY 3.0`) — verified via NBIA API (`92` patients), not downloaded |
+| **I2CVB** | C | Initiative for Collaborative Computer Vision Benchmarking (HCRUDB) | I2CVB | 19 | 3.0 T | Siemens | **Blocked / restricted** (Issue #17 — Zenodo `files=0`, `tar.gz` `404`; replacement candidate: Krakow `zenodo.7676958`) |
+| **UCL** | D | University College London | PROMISE12 | 13 | 1.5 T & 3.0 T | Siemens | `PROMISE12` downloaded on `D:\` (`50/50` paired, MD5 OK; no site-ID CSV in zip) |
+| **BIDMC** | E | Beth Israel Deaconess Medical Center | PROMISE12 | 12 | 3.0 T | GE | `PROMISE12` downloaded on `D:\` (`50/50` paired, MD5 OK; no site-ID CSV in zip) |
+| **HK** | F | Haukeland University Hospital | PROMISE12 | 12 | 1.5 T | Siemens | `PROMISE12` downloaded on `D:\` (`50/50` paired, MD5 OK; no site-ID CSV in zip) |
+| **Total** | — | — | — | **116** | — | — | See [`../docs/intern12/day3_license_and_case_log.md`](../docs/intern12/day3_license_and_case_log.md) & Issue #17 |
+
+> **Open-data rule (Issue #17):** Do **not** use `I2CVB` from the unstated-license `SAML` Google Drive bundle. We require **6 open-licensed sites** — Mentor decision pending on replacing `I2CVB` with **Krakow / Jagiellonian (`zenodo.7676958`, `CC BY 4.0`, open)**.
 
 Machine-readable tracking is stored in [`metadata/site_manifest.csv`](metadata/site_manifest.csv).
 

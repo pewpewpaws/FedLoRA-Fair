@@ -1,7 +1,7 @@
-# FedLoRA-Fair — Task Board (Updated Day 4 — Gate 1)
+# FedLoRA-Fair — Task Board (Updated 2026-12-28)
 
 > **Maintained by:** Intern 12 (Week 1 Secretary — hands over to Intern 13 in Week 2).
-> **GitHub Sync Note:** Repo (`pewpewpaws/FedLoRA-Fair`) is live on `main` (`baa9db5`). Live GitHub Projects board can still be linked at `https://github.com/pewpewpaws/FedLoRA-Fair/projects`. This snapshot reflects exact merged PRs and open items as of **2026-12-27**.
+> **GitHub Sync Note:** `pewpewpaws/FedLoRA-Fair` `main` is at `383ce94`. Reflects exact merged PRs, open PRs, and open issues verified on **2026-12-28**. Live GitHub Projects board can be linked at `https://github.com/pewpewpaws/FedLoRA-Fair/projects`.
 
 ---
 
@@ -18,27 +18,34 @@
 | D3-I13-01 | Intern 13 | SAM ViT-B + LoRA smoke test (`blocks.11.attn.qkv`) & Day 3 Colab T4 log | **PR #8** (merged) |
 | OPS-01 | Intern 14 | Reorganize docs into `docs/shared/` and `docs/intern11..14/` | **PR #10** (merged) |
 | D2/D3-I14-01 | Intern 14 | Eval paper notes, Day 3 metric definitions, table rows 7–11 | **PR #11** (merged) |
+| D4-I14-01 | Intern 14 | Gate 1 decision criteria (`support / no effect / harm`) | **PR #12** (merged) |
+| D2/D3-I12-01 | Intern 12 | Day 2 paper notes, table rows 12–15, Day 3 license/case log, PROMISE12 audit, manifest, Wk1 cleanup | **PR #14** (merged) |
+| D2-I13-01 | Intern 13 | SAM & LoRA literature review (rebased onto `docs/intern13/`, table rows 16–19; replaces closed PR #6) | **PR #16** (merged) |
 
 ### In Review / Open PRs
 | ID | Owner | Task | Status / Action Needed |
 | :--- | :--- | :--- | :--- |
-| D2-I13-01 | Intern 13 | SAM & LoRA literature review (**PR #6**) | **Open** — needs path fix (`docs/intern13/` & `docs/shared/paper_comparison.md` after PR #10) |
-| D4-I14-01 | Intern 14 | Gate 1 decision criteria — support / no effect / harm (**PR #12**) | **Open** — awaiting review by **I3** |
-| D2/D3-I12-01 | Intern 12 | Sync Day 2 paper notes, table rows 12–15, Day 3 license/case log, manifest, Secretary cleanup | **In PR** (`feat/intern12-day2-day3-sync`) |
+| D4-I13-02 | Intern 13 | Gate 1 memory feasibility risk & mitigation (**PR #19**) | **Open** — `REVIEW_REQUIRED` (Review Ring: **I2 → I3**) |
+| OPS-02 | Intern 12 | Repo sync, stale docs cleanup, Issue #17 candidates, `create_splits.py` pre-sliced leakage guard | **In PR** (`fix/intern12-repo-sync-and-split-guard`) |
 
-### Open / Blocked (Day 4 — Gate 1)
-| ID | Owner | Task | Blocker / Notes |
+### Open Issues (Gate 1 Blockers)
+| Issue | Owner | Summary | Decision / Action Needed |
 | :--- | :--- | :--- | :--- |
-| D4-I11-01 | Intern 11 | Add `FedSA-LoRA` notes + 1-page Gate 1 gap statement & falsifiable hypothesis | Pending push/PR |
-| D4-I12-01 | Intern 12 | Log 1 real Gate 1 data/split flaw as a GitHub Issue | Opening via `.github/ISSUE_TEMPLATE/bug_or_flaw.md` |
-| D4-I12-02 | Intern 12 | Download & audit 5 open sites (97 cases); leave `I2CVB` pending Mentor approval | `I2CVB` restricted; `SAML` bundle unstated license; confirm split scheme (`70/15/15` vs `5-fold CV`) |
-| D4-I13-01 | Intern 13 | Log 1 real Gate 1 plan flaw issue + align experiment scope/resolution with Mentor | Needed before I2 builds `src/data/` |
-| D1-I12-05 | Intern 12 | Link live GitHub Projects board (optional web UI setup) | See steps below |
+| **#13** | Intern 12 | `n_test = 2` on `UCL`/`BIDMC`/`HK` under `70/15/15` breaks Gate 1 bootstrap CIs (+ Radboud overlap & I2CVB license) | Mentor decision: `5-fold CV` vs. `70/15/15` vs. `LOSO` |
+| **#17** | Intern 14 / 12 | `I2CVB` is non-open / restricted; team requires **6 open-licensed sites** (no `SAML` GDrive bundle) | Mentor approval: **Krakow (`zenodo.7676958`, CC BY 4.0, open)** vs. `I2CVB` access request |
+| **#18** | Intern 13 | Single-block Day 3 LoRA smoke test does not prove full federated training fits in `8,192 MB` | Mentor confirmation of baseline placement & pre-comparison 2-client handoff test |
+
+### Open / Pending (Not Yet in Repo)
+| ID | Owner | Task | Notes |
+| :--- | :--- | :--- | :--- |
+| D4-I11-01 | Intern 11 | Add `FedSA-LoRA` notes + 1-page Gate 1 gap statement & falsifiable hypothesis | Pending PR |
+| D4-I12-02 | Intern 12 | Download & audit remaining open sites (`RUNMC`, `BMC`, and approved 6th site) + `PROMISE12` site-ID mapping + Radboud dedup | `PROMISE12` (50 paired) audited on `D:\`; awaiting Issue #17 decision |
+| D1-I12-05 | Intern 12 | Link live GitHub Projects board (web UI) | Optional; steps below |
 
 ### Backlog (Day 5+)
 | ID | Owner | Task | Notes |
 | :--- | :--- | :--- | :--- |
-| D5-I12-01 | Intern 12 | Patient-level split & leakage-check plan | Blocked on Gate 1 split scheme & dataset scope |
+| D5-I12-01 | Intern 12 | Patient-level split & leakage-check plan | Blocked on Issues #13 & #17 |
 | D6-I12-01 | Intern 12 | Draft Dataset & leakage plan sections for proposal v1 | — |
 | D8-I12-01 | Intern 12 | Freeze deterministic site split manifests & run zero-overlap audit | Wait until after Day 7 plan freeze |
 | D9-I12-01 | Intern 12 | Build `src/data/` loader & preprocessing | Wait on I3's target image resolution & normalization |
@@ -51,4 +58,4 @@
 2. Name it `FedLoRA-Fair — Tasks`.
 3. Configure columns: `Backlog` · `Ready` · `In Progress` · `In Review` · `Done`.
 4. Add custom fields: `Owner` (Intern 11 / 12 / 13 / 14), `Day` (Day 1, Day 2, ...), `Area` (Research, Data, Model/FL, Eval/Ops).
-5. Link open PRs/issues (including Gate 1 flaw issues) to the board.
+5. Link open PRs/issues (`#13`, `#17`, `#18`, `#19`) to the board.

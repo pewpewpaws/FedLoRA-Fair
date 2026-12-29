@@ -13,9 +13,16 @@ docs/
 │   ├── day2_research_paper_notes.md
 │   └── day3_baselines.md
 ├── intern12/        # Intern 12 — Data & Splits (Week 1 Secretary)
+│   ├── day2_data_paper_notes.md
+│   └── day3_license_and_case_log.md
 ├── intern13/        # Intern 13 — Model & Federation (Week 2 Secretary)
+│   ├── day2_daily_report_intern13.md
+│   ├── day2_model_paper_notes.md
 │   └── day3_daily_report_intern13.md
 └── intern14/        # Intern 14 — Evaluation & Experiments
+    ├── day2_eval_paper_notes.md
+    ├── day3_metric_definitions.md
+    └── day4_gate1_decision_criteria.md
 ```
 
 ## Rules

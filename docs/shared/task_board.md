@@ -25,14 +25,17 @@
 ### In Review / Open PRs
 | ID | Owner | Task | Status / Action Needed |
 | :--- | :--- | :--- | :--- |
-| D4-I13-02 | Intern 13 | Gate 1 memory feasibility risk & mitigation (**PR #19**) | **Open** — `REVIEW_REQUIRED` (Review Ring: **I2 → I3**) |
-| OPS-02 | Intern 12 | Repo sync, stale docs cleanup, Issue #17 candidates, `create_splits.py` pre-sliced leakage guard | **In PR** (`fix/intern12-repo-sync-and-split-guard`) |
+| D4-I13-02 | Intern 13 | Gate 1 memory feasibility risk & mitigation (**PR #19**) | **Open** — reviewed by **I2** (`I2 → I3`) |
+| OPS-02 | Intern 12 | Repo sync, stale docs cleanup, Issue #17 candidates, `create_splits.py` pre-sliced leakage guard (**PR #20**) | **Open** (`0dd0058`) |
+| D4-I11-01 | Intern 11 | Gate 1 research gap, falsifiable hypothesis, and `FedSA-LoRA` table row (**PR #21**) | **Open** |
+| D5-I11-01 | Intern 11 | Day 5 weighting function & LoRA combining note (**PR #22**) | **Open** |
+| D5-I12-01 | Intern 12 | Day 5 split & leakage plan (`zenodo.7013610` `Inst 2–7`, citations, `--institution-map`) | **In PR** (`feat/intern12-day5-split-plan`, stacked on PR #20) |
 
 ### Open Issues (Gate 1 Blockers)
 | Issue | Owner | Summary | Decision / Action Needed |
 | :--- | :--- | :--- | :--- |
-| **#13** | Intern 12 | `n_test = 2` on `UCL`/`BIDMC`/`HK` under `70/15/15` breaks Gate 1 bootstrap CIs (+ Radboud overlap & I2CVB license) | Mentor decision: `5-fold CV` vs. `70/15/15` vs. `LOSO` |
-| **#17** | Intern 14 / 12 | `I2CVB` is non-open / restricted; team requires **6 open-licensed sites** (no `SAML` GDrive bundle) | Mentor approval: **Krakow (`zenodo.7676958`, CC BY 4.0, open)** vs. `I2CVB` access request |
+| **#13** | Intern 12 | `n_test = 2` on `UCL`/`BIDMC`/`HK` under `70/15/15` breaks Gate 1 bootstrap CIs (+ Radboud overlap & I2CVB license) | Proposed resolution in `day5_split_and_leakage_plan.md` (`zenodo.7013610` `Inst 2–7` + `60/20/20`) — awaiting Mentor sign-off |
+| **#17** | Intern 14 / 12 | `I2CVB` is non-open / restricted; team requires **6 open-licensed sites** (no `SAML` GDrive bundle) | Proposed resolution: **`zenodo.7013610` `Inst 2–7` (`CC BY 4.0`, 6 balanced sites)** — awaiting Mentor sign-off |
 | **#18** | Intern 13 | Single-block Day 3 LoRA smoke test does not prove full federated training fits in `8,192 MB` | Mentor confirmation of baseline placement & pre-comparison 2-client handoff test |
 
 ### Open / Pending (Not Yet in Repo)
@@ -45,7 +48,7 @@
 ### Backlog (Day 5+)
 | ID | Owner | Task | Notes |
 | :--- | :--- | :--- | :--- |
-| D5-I12-01 | Intern 12 | Patient-level split & leakage-check plan | Blocked on Issues #13 & #17 |
+| D5-I12-01 | Intern 12 | Patient-level split & leakage-check plan | **Done** in `docs/intern12/day5_split_and_leakage_plan.md` (proposed for Day 7 freeze) |
 | D6-I12-01 | Intern 12 | Draft Dataset & leakage plan sections for proposal v1 | — |
 | D8-I12-01 | Intern 12 | Freeze deterministic site split manifests & run zero-overlap audit | Wait until after Day 7 plan freeze |
 | D9-I12-01 | Intern 12 | Build `src/data/` loader & preprocessing | Wait on I3's target image resolution & normalization |

@@ -26,6 +26,48 @@ def find_presliced_ids(case_ids: List[str]) -> List[str]:
     return [cid for cid in case_ids if SLICE_NAME_RE.search(cid)]
 
 
+def load_institution_map(inst_map_path: Path) -> Dict[str, List[str]]:
+    """Read a Zenodo 7013610-style institution.txt mapping file.
+
+    Accepts lines formatted as `<case_id> <inst_id>` (whitespace or comma separated),
+    ignoring blank lines and comments (`#`). Returns `{inst_label: [case_id, ...]}`.
+    """
+    groups: Dict[str, List[str]] = {}
+    for line in inst_map_path.read_text(encoding="utf-8", errors="replace").splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        parts = re.split(r"[\s,]+", stripped)
+        if len(parts) < 2:
+            continue
+        cid, inst = parts[0], parts[1]
+        if cid.lower() in ("case_id", "id", "patient_id"):
+            continue
+        groups.setdefault(inst, []).append(cid)
+    return {k: sorted(set(v)) for k, v in sorted(groups.items())}
+
+
+def scan_flat_dir_excluding_macosx(data_dir: Path) -> Tuple[Dict[str, Path], Dict[str, Path]]:
+    """Scan a flat directory for paired volumes while skipping __MACOSX and ._* junk."""
+    images: Dict[str, Path] = {}
+    masks: Dict[str, Path] = {}
+    if not data_dir.exists():
+        return images, masks
+    from verify_dataset import is_mask_file, is_volume_file, normalize_case_id
+
+    for p in sorted(data_dir.rglob("*")):
+        if "__MACOSX" in p.parts or p.name.startswith("._"):
+            continue
+        if not is_volume_file(p):
+            continue
+        cid = normalize_case_id(p)
+        if is_mask_file(p):
+            masks[cid] = p
+        else:
+            images[cid] = p
+    return images, masks
+
+
 def split_cases(
     cases: List[str],
     train_ratio: float,
@@ -101,13 +143,25 @@ def main() -> int:
         action="store_true",
         help="Bypass the pre-sliced 2D filename leakage guard (not recommended).",
     )
+    parser.add_argument(
+        "--institution-map",
+        type=Path,
+        default=None,
+        help="Optional institution.txt path (e.g., zenodo.7013610) for flat directories; skips __MACOSX/ and ._* files.",
+    )
+    parser.add_argument(
+        "--include-institutions",
+        type=str,
+        default=None,
+        help="Optional comma-separated institution IDs to include when using --institution-map (e.g., 2,3,4,5,6,7).",
+    )
     args = parser.parse_args()
 
     if args.train_ratio <= 0 or args.val_ratio < 0 or (args.train_ratio + args.val_ratio) >= 1.0:
         print("ERROR: Require train_ratio > 0, val_ratio >= 0, and train_ratio + val_ratio < 1.0.", file=sys.stderr)
         return 2
 
-    rows = load_manifest(args.manifest)
+    rows = load_manifest(args.manifest) if args.institution_map is None else []
     test_ratio = round(1.0 - args.train_ratio - args.val_ratio, 4)
 
     in_domain: Dict[str, object] = {
@@ -120,14 +174,34 @@ def main() -> int:
         "data_dir": args.data_dir.as_posix(),
         "sites": {},
     }
-    all_site_codes = [r["site_code"] for r in rows]
     total_paired = 0
     empty_sites: List[str] = []
     seen_case_sites: Dict[str, List[str]] = {}
 
-    for idx, row in enumerate(rows):
-        site = row["site_code"]
-        images, masks = scan_site_dir(args.data_dir / site)
+    if args.institution_map is not None:
+        inst_groups = load_institution_map(args.institution_map)
+        allowed = (
+            {x.strip() for x in args.include_institutions.split(",") if x.strip()}
+            if args.include_institutions
+            else None
+        )
+        if allowed is not None:
+            inst_groups = {k: v for k, v in inst_groups.items() if k in allowed}
+        flat_images, flat_masks = scan_flat_dir_excluding_macosx(args.data_dir)
+        all_site_codes = [f"INST{k}" for k in inst_groups.keys()]
+        site_sources = [
+            (f"INST{inst_id}", {c: flat_images[c] for c in cids if c in flat_images}, {c: flat_masks[c] for c in cids if c in flat_masks})
+            for inst_id, cids in inst_groups.items()
+        ]
+    else:
+        all_site_codes = [r["site_code"] for r in rows]
+        site_sources = []
+        for row in rows:
+            site = row["site_code"]
+            images, masks = scan_site_dir(args.data_dir / site)
+            site_sources.append((site, images, masks))
+
+    for idx, (site, images, masks) in enumerate(site_sources):
         paired = sorted(set(images.keys()) & set(masks.keys()))
         if not args.allow_slice_names:
             suspected = find_presliced_ids(paired)

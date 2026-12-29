@@ -14,7 +14,8 @@ docs/
 │   └── day3_baselines.md
 ├── intern12/        # Intern 12 — Data & Splits (Week 1 Secretary)
 │   ├── day2_data_paper_notes.md
-│   └── day3_license_and_case_log.md
+│   ├── day3_license_and_case_log.md
+│   └── day5_split_and_leakage_plan.md
 ├── intern13/        # Intern 13 — Model & Federation (Week 2 Secretary)
 │   ├── day2_daily_report_intern13.md
 │   ├── day2_model_paper_notes.md

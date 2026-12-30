@@ -14,7 +14,7 @@ import random
 import re
 import sys
 from pathlib import Path
-from typing import Dict, List
+from typing import Dict, List, Tuple
 
 from verify_dataset import load_manifest, scan_site_dir
 
@@ -135,8 +135,14 @@ def main() -> int:
     parser.add_argument("--out-dir", type=Path, default=Path("data/splits"))
     parser.add_argument("--repo-root", type=Path, default=Path("."))
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--train-ratio", type=float, default=0.70)
-    parser.add_argument("--val-ratio", type=float, default=0.15)
+    parser.add_argument("--train-ratio", type=float, default=0.60)
+    parser.add_argument("--val-ratio", type=float, default=0.20)
+    parser.add_argument(
+        "--min-test-cases",
+        type=int,
+        default=0,
+        help="Optional hard minimum test cases per non-empty site (exits 2 if violated; always warns if < 4).",
+    )
     parser.add_argument("--allow-partial", action="store_true", help="Write splits even if some sites are empty.")
     parser.add_argument(
         "--allow-slice-names",
@@ -238,6 +244,40 @@ def main() -> int:
             "before freezing splits.",
             file=sys.stderr,
         )
+
+    small_test_sites: Dict[str, int] = {}
+    min_n_test: int | None = None
+    for site, info in in_domain["sites"].items():
+        n_test = info["counts"]["test"]
+        if info["counts"]["train"] + info["counts"]["val"] + n_test == 0:
+            continue
+        min_n_test = n_test if min_n_test is None else min(min_n_test, n_test)
+        if n_test < 4:
+            small_test_sites[site] = n_test
+    in_domain["min_n_test"] = min_n_test
+    in_domain["small_test_sites"] = small_test_sites
+
+    if small_test_sites:
+        print(
+            f"WARNING: Small per-site test set(s) detected (n_test < 4): {small_test_sites}. "
+            "Patient-level bootstrap CIs will be very wide (see Issue #13).",
+            file=sys.stderr,
+        )
+
+    if args.min_test_cases > 0:
+        below_min = {
+            site: info["counts"]["test"]
+            for site, info in in_domain["sites"].items()
+            if (info["counts"]["train"] + info["counts"]["val"] + info["counts"]["test"]) > 0
+            and info["counts"]["test"] < args.min_test_cases
+        }
+        if below_min:
+            print(
+                f"ERROR: Site(s) below --min-test-cases={args.min_test_cases}: {below_min}. "
+                "Adjust ratios (e.g., 60/20/20) or switch to cross-validation (see Issue #13).",
+                file=sys.stderr,
+            )
+            return 2
 
     if total_paired == 0 or (empty_sites and not args.allow_partial):
         print(

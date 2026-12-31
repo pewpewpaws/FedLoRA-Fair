@@ -185,6 +185,23 @@ def _quantize_linear_layers_int8(module: Any) -> int:
     return replaced
 
 
+def decode_batch(model, features, sparse, dense):
+    """SAM expects one image and one or more prompts for that image per call."""
+    import torch
+    if not (len(features) == len(sparse) == len(dense) > 0):
+        raise ValueError("One prompt set per image is required")
+    image_pe = model.prompt_encoder.get_dense_pe()
+    masks = []
+    for i in range(len(features)):
+        logits, _ = model.mask_decoder(
+            image_embeddings=features[i:i+1], image_pe=image_pe,
+            sparse_prompt_embeddings=sparse[i:i+1],
+            dense_prompt_embeddings=dense[i:i+1], multimask_output=False,
+        )
+        masks.append(logits)
+    return torch.cat(masks, dim=0)
+
+
 def worker(cfg: dict[str, Any], progress: Path) -> None:
     info: dict[str, Any] = {}
     tmp = progress.with_suffix(".tmp")
@@ -242,6 +259,8 @@ def worker(cfg: dict[str, Any], progress: Path) -> None:
             quantized_layers = _quantize_linear_layers_int8(model.image_encoder)
             update(quantized_layers=quantized_layers)
 
+        # Quantized layer construction may consume random draws.
+        torch.manual_seed(seed)
         target_modules = [f"blocks.{b}.attn.qkv" for b in blocks]
         lora_cfg = LoraConfig(
             r=rank,
@@ -265,6 +284,11 @@ def worker(cfg: dict[str, Any], progress: Path) -> None:
 
         # Save initial detached adapter snapshot on CPU to simulate fresh client load.
         init_snapshot = {k: v.detach().cpu().clone() for k, v in train_params.items()}
+        adapter_hash = hashlib.sha256()
+        for key, tensor in sorted(init_snapshot.items()):
+            adapter_hash.update(key.encode())
+            adapter_hash.update(tensor.float().contiguous().numpy().tobytes())
+        update(initial_adapter_sha256=adapter_hash.hexdigest())
         frozen_versions = [
             (p, p._version) for p in model.parameters() if not p.requires_grad
         ]
@@ -293,10 +317,11 @@ def worker(cfg: dict[str, Any], progress: Path) -> None:
             opt = torch.optim.AdamW(train_params.values(), lr=lr, weight_decay=0.0)
             scaler = torch.amp.GradScaler("cuda", enabled=use_scaler)
 
+            images = torch.Generator(device="cuda").manual_seed(seed + c_idx)
             step_logs: list[dict[str, Any]] = []
             for s_idx in range(1, steps + 1):
                 opt.zero_grad(set_to_none=True)
-                image = torch.rand(bs, 3, res, res, device="cuda") * 255
+                image = torch.rand(bs, 3, res, res, device="cuda", generator=images) * 255
                 sq = slice(res // 3, (2 * res) // 3)
                 image[:, :, sq, sq] = 220
                 pt = float(res // 2)
@@ -309,13 +334,9 @@ def worker(cfg: dict[str, Any], progress: Path) -> None:
                 with torch.amp.autocast("cuda", dtype=amp_dtype, enabled=amp_dtype is not None):
                     features = model.image_encoder(model.preprocess(image))
                     sparse, dense = model.prompt_encoder(points=points, boxes=None, masks=None)
-                    logits, _ = model.mask_decoder(
-                        image_embeddings=features,
-                        image_pe=model.prompt_encoder.get_dense_pe(),
-                        sparse_prompt_embeddings=sparse,
-                        dense_prompt_embeddings=dense,
-                        multimask_output=False,
-                    )
+                    logits = decode_batch(model, features, sparse, dense)
+                    if tuple(logits.shape) != (bs, 1, 256, 256):
+                        raise RuntimeError(f"Unexpected mask shape {tuple(logits.shape)}")
                     target = torch.zeros_like(logits)
                     ts = slice(logits.shape[-1] // 3, (2 * logits.shape[-1]) // 3)
                     target[:, :, ts, ts] = 1
@@ -344,14 +365,18 @@ def worker(cfg: dict[str, Any], progress: Path) -> None:
                 if lora_a_norm > 0:
                     lora_a_nonzero_seen = True
 
+                before_step = {k: p.detach().clone() for k, p in train_params.items()} if s_idx <= 2 else {}
                 scaler.step(opt)
                 scaler.update()
                 torch.cuda.synchronize()
                 step_sec = round(time.monotonic() - t0, 4)
 
+                changed = [k for k, v in before_step.items() if not torch.equal(v, train_params[k])]
+                del before_step
                 step_logs.append(
                     {
                         "step": s_idx,
+                        "changed": changed if s_idx <= 2 else None,
                         "loss": round(loss.item(), 8),
                         "lora_a_grad_norm": round(lora_a_norm, 10),
                         "lora_b_grad_norm": round(lora_b_norm, 10),
@@ -364,7 +389,7 @@ def worker(cfg: dict[str, Any], progress: Path) -> None:
 
             # Explicit client-state cleanup before switching to next simulated hospital.
             opt.zero_grad(set_to_none=True)
-            del opt, scaler
+            del opt, scaler, images
             gc.collect()
             torch.cuda.empty_cache()
             torch.cuda.synchronize()
@@ -384,6 +409,7 @@ def worker(cfg: dict[str, Any], progress: Path) -> None:
                 }
             )
 
+            update(clients=client_reports)
         frozen_unchanged = all(p.grad is None and p._version == old for p, old in frozen_versions)
         update(
             clients=client_reports,

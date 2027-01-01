@@ -1,0 +1,37 @@
+{
+  "run_id": "d08-smoke-none-s0-20270101-140900",
+  "day": 8,
+  "owner": "I3",
+  "status": "failed",
+  "error": "RuntimeError: ValueError: Only two or three dimensional matrices are supported for argument A",
+  "git_commit": "3b675e87c89868861089862401eb23e84136c12b",
+  "git_dirty": false,
+  "method": "smoke",
+  "aggregation": "none",
+  "weighting_params": {},
+  "seed": 0,
+  "sites": [
+    "SYNTHETIC"
+  ],
+  "budget": {
+    "rounds": 0,
+    "local_epochs": 0,
+    "batch_size": 1,
+    "max_steps": 6
+  },
+  "split_version": "smoke-only",
+  "is_test_eval": false,
+  "hardware": {
+    "gpu_name": "Tesla T4",
+    "vram_limit_mb": 8192,
+    "peak_vram_mb": 214.35,
+    "platform": "colab_t4"
+  },
+  "duration_sec": 11.965,
+  "per_site_dice": null,
+  "avg_dice": null,
+  "worst_site_dice": null,
+  "artifact_paths": [],
+  "command": "/usr/bin/python3 scripts/smoke_test_lora_memcheck.py --day 8 --checkpoint /content/fedlora-gg7xqmky/sam_vit_b_01ec64.pth --output-dir /content/fedlora-gg7xqmky/evidence/results/smoke_tests --blocks 11 --batch-size 1 --steps 3 --clients 2 --mode int8 --seed 0",
+  "notes": "{\"alpha\": 4, \"below_limit\": true, \"blocks\": [11], \"checkpoint\": \"sam_vit_b_01ec64.pth\", \"checkpoint_sha256\": \"ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912\", \"cuda\": \"13.0\", \"initial_adapter_sha256\": \"032f691f20054ae91a859b803521e300d45a662f3ab85d7119d88b8c763354e2\", \"input_shape\": [1, 3, 1024, 1024], \"lr\": 0.0001, \"mode\": \"int8\", \"num_clients\": 2, \"quantized_layers\": 48, \"rank\": 4, \"reserved\": 262.0, \"steps_per_client\": 3, \"target_modules\": [\"blocks.11.attn.qkv\"], \"total\": 93747760, \"total_vram_mb\": 14912.69, \"trainable\": 12288, \"versions\": {\"accelerate\": \"1.16.0\", \"bitsandbytes\": \"0.51.0\", \"numpy\": \"2.5.5\", \"peft\": \"0.22.0\", \"python\": \"3.13.18\", \"safetensors\": \"0.8.0\", \"segment-anything\": \"1.0\", \"torch\": \"2.14.1+cu130\", \"torchvision\": \"0.29.1+cu130\", \"transformers\": \"5.27.1\"}}"
+}

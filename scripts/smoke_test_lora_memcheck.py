@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import functools
 import gc
 import hashlib
 import importlib.metadata as md
@@ -144,8 +145,30 @@ def unique_log_path(output_dir: Path, run_id: str) -> tuple[str, Path]:
         idx += 1
 
 
+@functools.lru_cache(maxsize=None)
+def _make_flattened_linear8bit_class(base_cls: type[Any]) -> type[Any]:
+    """Subclass a Linear8bitLt-compatible layer to accept >3D inputs like SAM (B, H, W, C).
+
+    bitsandbytes 0.51.0's CUDA int8_linear_matmul only supports 2D/3D tensors.
+    Subclasses ``base_cls`` directly so PEFT dispatch, module type checks,
+    parameter names, and ``state``/``index`` attributes remain unchanged.
+    """
+
+    class _FlattenedLinear8bitLt(base_cls):  # type: ignore[valid-type, misc]
+        def forward(self, x: Any, *args: Any, **kwargs: Any) -> Any:
+            if x.ndim > 3:
+                leading_shape = x.shape[:-1]
+                out = super().forward(x.reshape(-1, x.shape[-1]), *args, **kwargs)
+                return out.reshape(*leading_shape, out.shape[-1])
+            return super().forward(x, *args, **kwargs)
+
+    _FlattenedLinear8bitLt.__name__ = f"Flattened{base_cls.__name__}"
+    _FlattenedLinear8bitLt.__qualname__ = _FlattenedLinear8bitLt.__name__
+    return _FlattenedLinear8bitLt
+
+
 def _quantize_linear_layers_int8(module: Any) -> int:
-    """Replace frozen ``nn.Linear`` layers inside ``module`` with ``bnb.nn.Linear8bitLt``.
+    """Replace frozen ``nn.Linear`` layers inside ``module`` with a shape-safe ``bnb.nn.Linear8bitLt``.
 
     Returns the number of layers replaced. Raises ``ImportError`` / ``RuntimeError``
     clearly if ``bitsandbytes`` is missing or incompatible with the current runtime.
@@ -153,13 +176,14 @@ def _quantize_linear_layers_int8(module: Any) -> int:
     import bitsandbytes as bnb  # type: ignore[import-not-found]
     import torch.nn as nn
 
+    linear8bit_cls = _make_flattened_linear8bit_class(bnb.nn.Linear8bitLt)
     replaced = 0
 
     def _convert(parent: nn.Module) -> None:
         nonlocal replaced
         for name, child in list(parent.named_children()):
             if isinstance(child, nn.Linear):
-                q_layer = bnb.nn.Linear8bitLt(
+                q_layer = linear8bit_cls(
                     child.in_features,
                     child.out_features,
                     bias=child.bias is not None,

@@ -1,0 +1,1999 @@
+{
+  "split_version": "v1-frozen-d08",
+  "dataset": "zenodo.7013610",
+  "license": "cc-by-4.0",
+  "seed": 42,
+  "ratios": {
+    "train": 0.6,
+    "val": 0.2,
+    "test": 0.2
+  },
+  "source_metadata": {
+    "institution_txt_md5": "c7f8bfb17336bbc7e880b4620ce58559",
+    "trial_txt_md5": "a0aa2cfc609b24ed138a9dd17c8f1c9a",
+    "mask_path_pattern_note": "Exact in-zip image/mask filenames to be verified against data.zip on Drive/Colab (scripts/verify_frozen_splits.py)."
+  },
+  "sites": {
+    "INST2_PROSTATE3T": {
+      "inst_id": 2,
+      "total_cases": 45,
+      "counts": {
+        "train": 27,
+        "val": 9,
+        "test": 9
+      },
+      "splits": {
+        "train": [
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004000",
+            "trial_id": 4,
+            "image": "data/004000_img.nii",
+            "mask": "data/004000_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004003",
+            "trial_id": 4,
+            "image": "data/004003_img.nii",
+            "mask": "data/004003_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004004",
+            "trial_id": 4,
+            "image": "data/004004_img.nii",
+            "mask": "data/004004_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004009",
+            "trial_id": 4,
+            "image": "data/004009_img.nii",
+            "mask": "data/004009_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004010",
+            "trial_id": 4,
+            "image": "data/004010_img.nii",
+            "mask": "data/004010_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004011",
+            "trial_id": 4,
+            "image": "data/004011_img.nii",
+            "mask": "data/004011_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004012",
+            "trial_id": 4,
+            "image": "data/004012_img.nii",
+            "mask": "data/004012_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004013",
+            "trial_id": 4,
+            "image": "data/004013_img.nii",
+            "mask": "data/004013_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004018",
+            "trial_id": 4,
+            "image": "data/004018_img.nii",
+            "mask": "data/004018_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004020",
+            "trial_id": 4,
+            "image": "data/004020_img.nii",
+            "mask": "data/004020_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004021",
+            "trial_id": 4,
+            "image": "data/004021_img.nii",
+            "mask": "data/004021_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004023",
+            "trial_id": 4,
+            "image": "data/004023_img.nii",
+            "mask": "data/004023_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004024",
+            "trial_id": 4,
+            "image": "data/004024_img.nii",
+            "mask": "data/004024_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004025",
+            "trial_id": 4,
+            "image": "data/004025_img.nii",
+            "mask": "data/004025_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004026",
+            "trial_id": 4,
+            "image": "data/004026_img.nii",
+            "mask": "data/004026_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004027",
+            "trial_id": 4,
+            "image": "data/004027_img.nii",
+            "mask": "data/004027_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004029",
+            "trial_id": 4,
+            "image": "data/004029_img.nii",
+            "mask": "data/004029_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004030",
+            "trial_id": 4,
+            "image": "data/004030_img.nii",
+            "mask": "data/004030_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004031",
+            "trial_id": 4,
+            "image": "data/004031_img.nii",
+            "mask": "data/004031_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004032",
+            "trial_id": 4,
+            "image": "data/004032_img.nii",
+            "mask": "data/004032_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004033",
+            "trial_id": 4,
+            "image": "data/004033_img.nii",
+            "mask": "data/004033_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004034",
+            "trial_id": 4,
+            "image": "data/004034_img.nii",
+            "mask": "data/004034_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004037",
+            "trial_id": 4,
+            "image": "data/004037_img.nii",
+            "mask": "data/004037_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004039",
+            "trial_id": 4,
+            "image": "data/004039_img.nii",
+            "mask": "data/004039_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004040",
+            "trial_id": 4,
+            "image": "data/004040_img.nii",
+            "mask": "data/004040_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004042",
+            "trial_id": 4,
+            "image": "data/004042_img.nii",
+            "mask": "data/004042_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004045",
+            "trial_id": 4,
+            "image": "data/004045_img.nii",
+            "mask": "data/004045_mask.nii"
+          }
+        ],
+        "val": [
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004002",
+            "trial_id": 4,
+            "image": "data/004002_img.nii",
+            "mask": "data/004002_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004005",
+            "trial_id": 4,
+            "image": "data/004005_img.nii",
+            "mask": "data/004005_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004016",
+            "trial_id": 4,
+            "image": "data/004016_img.nii",
+            "mask": "data/004016_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004019",
+            "trial_id": 4,
+            "image": "data/004019_img.nii",
+            "mask": "data/004019_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004028",
+            "trial_id": 4,
+            "image": "data/004028_img.nii",
+            "mask": "data/004028_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004036",
+            "trial_id": 4,
+            "image": "data/004036_img.nii",
+            "mask": "data/004036_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004038",
+            "trial_id": 4,
+            "image": "data/004038_img.nii",
+            "mask": "data/004038_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004043",
+            "trial_id": 4,
+            "image": "data/004043_img.nii",
+            "mask": "data/004043_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004044",
+            "trial_id": 4,
+            "image": "data/004044_img.nii",
+            "mask": "data/004044_mask.nii"
+          }
+        ],
+        "test": [
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004001",
+            "trial_id": 4,
+            "image": "data/004001_img.nii",
+            "mask": "data/004001_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004006",
+            "trial_id": 4,
+            "image": "data/004006_img.nii",
+            "mask": "data/004006_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004007",
+            "trial_id": 4,
+            "image": "data/004007_img.nii",
+            "mask": "data/004007_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004008",
+            "trial_id": 4,
+            "image": "data/004008_img.nii",
+            "mask": "data/004008_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004014",
+            "trial_id": 4,
+            "image": "data/004014_img.nii",
+            "mask": "data/004014_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004015",
+            "trial_id": 4,
+            "image": "data/004015_img.nii",
+            "mask": "data/004015_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004017",
+            "trial_id": 4,
+            "image": "data/004017_img.nii",
+            "mask": "data/004017_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004035",
+            "trial_id": 4,
+            "image": "data/004035_img.nii",
+            "mask": "data/004035_mask.nii"
+          },
+          {
+            "site": "INST2_PROSTATE3T",
+            "case_id": "004041",
+            "trial_id": 4,
+            "image": "data/004041_img.nii",
+            "mask": "data/004041_mask.nii"
+          }
+        ]
+      }
+    },
+    "INST3_PROSTATEDX": {
+      "inst_id": 3,
+      "total_cases": 74,
+      "counts": {
+        "train": 44,
+        "val": 15,
+        "test": 15
+      },
+      "splits": {
+        "train": [
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006000",
+            "trial_id": 6,
+            "image": "data/006000_img.nii",
+            "mask": "data/006000_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006001",
+            "trial_id": 6,
+            "image": "data/006001_img.nii",
+            "mask": "data/006001_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006003",
+            "trial_id": 6,
+            "image": "data/006003_img.nii",
+            "mask": "data/006003_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006004",
+            "trial_id": 6,
+            "image": "data/006004_img.nii",
+            "mask": "data/006004_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006008",
+            "trial_id": 6,
+            "image": "data/006008_img.nii",
+            "mask": "data/006008_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006009",
+            "trial_id": 6,
+            "image": "data/006009_img.nii",
+            "mask": "data/006009_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006011",
+            "trial_id": 6,
+            "image": "data/006011_img.nii",
+            "mask": "data/006011_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006012",
+            "trial_id": 6,
+            "image": "data/006012_img.nii",
+            "mask": "data/006012_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006013",
+            "trial_id": 6,
+            "image": "data/006013_img.nii",
+            "mask": "data/006013_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006014",
+            "trial_id": 6,
+            "image": "data/006014_img.nii",
+            "mask": "data/006014_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006015",
+            "trial_id": 6,
+            "image": "data/006015_img.nii",
+            "mask": "data/006015_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006019",
+            "trial_id": 6,
+            "image": "data/006019_img.nii",
+            "mask": "data/006019_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006020",
+            "trial_id": 6,
+            "image": "data/006020_img.nii",
+            "mask": "data/006020_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006021",
+            "trial_id": 6,
+            "image": "data/006021_img.nii",
+            "mask": "data/006021_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006022",
+            "trial_id": 6,
+            "image": "data/006022_img.nii",
+            "mask": "data/006022_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006025",
+            "trial_id": 6,
+            "image": "data/006025_img.nii",
+            "mask": "data/006025_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006029",
+            "trial_id": 6,
+            "image": "data/006029_img.nii",
+            "mask": "data/006029_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006034",
+            "trial_id": 6,
+            "image": "data/006034_img.nii",
+            "mask": "data/006034_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006036",
+            "trial_id": 6,
+            "image": "data/006036_img.nii",
+            "mask": "data/006036_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006037",
+            "trial_id": 6,
+            "image": "data/006037_img.nii",
+            "mask": "data/006037_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006038",
+            "trial_id": 6,
+            "image": "data/006038_img.nii",
+            "mask": "data/006038_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006039",
+            "trial_id": 6,
+            "image": "data/006039_img.nii",
+            "mask": "data/006039_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006043",
+            "trial_id": 6,
+            "image": "data/006043_img.nii",
+            "mask": "data/006043_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006045",
+            "trial_id": 6,
+            "image": "data/006045_img.nii",
+            "mask": "data/006045_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006046",
+            "trial_id": 6,
+            "image": "data/006046_img.nii",
+            "mask": "data/006046_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006048",
+            "trial_id": 6,
+            "image": "data/006048_img.nii",
+            "mask": "data/006048_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006052",
+            "trial_id": 6,
+            "image": "data/006052_img.nii",
+            "mask": "data/006052_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006056",
+            "trial_id": 6,
+            "image": "data/006056_img.nii",
+            "mask": "data/006056_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006057",
+            "trial_id": 6,
+            "image": "data/006057_img.nii",
+            "mask": "data/006057_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006061",
+            "trial_id": 6,
+            "image": "data/006061_img.nii",
+            "mask": "data/006061_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006062",
+            "trial_id": 6,
+            "image": "data/006062_img.nii",
+            "mask": "data/006062_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006066",
+            "trial_id": 6,
+            "image": "data/006066_img.nii",
+            "mask": "data/006066_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006067",
+            "trial_id": 6,
+            "image": "data/006067_img.nii",
+            "mask": "data/006067_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006068",
+            "trial_id": 6,
+            "image": "data/006068_img.nii",
+            "mask": "data/006068_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006069",
+            "trial_id": 6,
+            "image": "data/006069_img.nii",
+            "mask": "data/006069_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006070",
+            "trial_id": 6,
+            "image": "data/006070_img.nii",
+            "mask": "data/006070_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006073",
+            "trial_id": 6,
+            "image": "data/006073_img.nii",
+            "mask": "data/006073_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006074",
+            "trial_id": 6,
+            "image": "data/006074_img.nii",
+            "mask": "data/006074_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006075",
+            "trial_id": 6,
+            "image": "data/006075_img.nii",
+            "mask": "data/006075_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006078",
+            "trial_id": 6,
+            "image": "data/006078_img.nii",
+            "mask": "data/006078_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006079",
+            "trial_id": 6,
+            "image": "data/006079_img.nii",
+            "mask": "data/006079_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006080",
+            "trial_id": 6,
+            "image": "data/006080_img.nii",
+            "mask": "data/006080_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006083",
+            "trial_id": 6,
+            "image": "data/006083_img.nii",
+            "mask": "data/006083_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006084",
+            "trial_id": 6,
+            "image": "data/006084_img.nii",
+            "mask": "data/006084_mask.nii"
+          }
+        ],
+        "val": [
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006006",
+            "trial_id": 6,
+            "image": "data/006006_img.nii",
+            "mask": "data/006006_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006007",
+            "trial_id": 6,
+            "image": "data/006007_img.nii",
+            "mask": "data/006007_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006024",
+            "trial_id": 6,
+            "image": "data/006024_img.nii",
+            "mask": "data/006024_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006030",
+            "trial_id": 6,
+            "image": "data/006030_img.nii",
+            "mask": "data/006030_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006033",
+            "trial_id": 6,
+            "image": "data/006033_img.nii",
+            "mask": "data/006033_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006040",
+            "trial_id": 6,
+            "image": "data/006040_img.nii",
+            "mask": "data/006040_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006042",
+            "trial_id": 6,
+            "image": "data/006042_img.nii",
+            "mask": "data/006042_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006044",
+            "trial_id": 6,
+            "image": "data/006044_img.nii",
+            "mask": "data/006044_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006059",
+            "trial_id": 6,
+            "image": "data/006059_img.nii",
+            "mask": "data/006059_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006063",
+            "trial_id": 6,
+            "image": "data/006063_img.nii",
+            "mask": "data/006063_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006065",
+            "trial_id": 6,
+            "image": "data/006065_img.nii",
+            "mask": "data/006065_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006072",
+            "trial_id": 6,
+            "image": "data/006072_img.nii",
+            "mask": "data/006072_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006077",
+            "trial_id": 6,
+            "image": "data/006077_img.nii",
+            "mask": "data/006077_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006081",
+            "trial_id": 6,
+            "image": "data/006081_img.nii",
+            "mask": "data/006081_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006086",
+            "trial_id": 6,
+            "image": "data/006086_img.nii",
+            "mask": "data/006086_mask.nii"
+          }
+        ],
+        "test": [
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006002",
+            "trial_id": 6,
+            "image": "data/006002_img.nii",
+            "mask": "data/006002_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006005",
+            "trial_id": 6,
+            "image": "data/006005_img.nii",
+            "mask": "data/006005_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006010",
+            "trial_id": 6,
+            "image": "data/006010_img.nii",
+            "mask": "data/006010_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006016",
+            "trial_id": 6,
+            "image": "data/006016_img.nii",
+            "mask": "data/006016_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006017",
+            "trial_id": 6,
+            "image": "data/006017_img.nii",
+            "mask": "data/006017_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006018",
+            "trial_id": 6,
+            "image": "data/006018_img.nii",
+            "mask": "data/006018_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006023",
+            "trial_id": 6,
+            "image": "data/006023_img.nii",
+            "mask": "data/006023_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006031",
+            "trial_id": 6,
+            "image": "data/006031_img.nii",
+            "mask": "data/006031_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006035",
+            "trial_id": 6,
+            "image": "data/006035_img.nii",
+            "mask": "data/006035_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006041",
+            "trial_id": 6,
+            "image": "data/006041_img.nii",
+            "mask": "data/006041_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006060",
+            "trial_id": 6,
+            "image": "data/006060_img.nii",
+            "mask": "data/006060_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006064",
+            "trial_id": 6,
+            "image": "data/006064_img.nii",
+            "mask": "data/006064_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006076",
+            "trial_id": 6,
+            "image": "data/006076_img.nii",
+            "mask": "data/006076_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006082",
+            "trial_id": 6,
+            "image": "data/006082_img.nii",
+            "mask": "data/006082_mask.nii"
+          },
+          {
+            "site": "INST3_PROSTATEDX",
+            "case_id": "006085",
+            "trial_id": 6,
+            "image": "data/006085_img.nii",
+            "mask": "data/006085_mask.nii"
+          }
+        ]
+      }
+    },
+    "INST4_PMRIDB": {
+      "inst_id": 4,
+      "total_cases": 82,
+      "counts": {
+        "train": 49,
+        "val": 16,
+        "test": 17
+      },
+      "splits": {
+        "train": [
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007006",
+            "trial_id": 7,
+            "image": "data/007006_img.nii",
+            "mask": "data/007006_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007018",
+            "trial_id": 7,
+            "image": "data/007018_img.nii",
+            "mask": "data/007018_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007024",
+            "trial_id": 7,
+            "image": "data/007024_img.nii",
+            "mask": "data/007024_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007031",
+            "trial_id": 7,
+            "image": "data/007031_img.nii",
+            "mask": "data/007031_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007045",
+            "trial_id": 7,
+            "image": "data/007045_img.nii",
+            "mask": "data/007045_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007046",
+            "trial_id": 7,
+            "image": "data/007046_img.nii",
+            "mask": "data/007046_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007051",
+            "trial_id": 7,
+            "image": "data/007051_img.nii",
+            "mask": "data/007051_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007055",
+            "trial_id": 7,
+            "image": "data/007055_img.nii",
+            "mask": "data/007055_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007057",
+            "trial_id": 7,
+            "image": "data/007057_img.nii",
+            "mask": "data/007057_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007060",
+            "trial_id": 7,
+            "image": "data/007060_img.nii",
+            "mask": "data/007060_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007064",
+            "trial_id": 7,
+            "image": "data/007064_img.nii",
+            "mask": "data/007064_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007068",
+            "trial_id": 7,
+            "image": "data/007068_img.nii",
+            "mask": "data/007068_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007069",
+            "trial_id": 7,
+            "image": "data/007069_img.nii",
+            "mask": "data/007069_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007072",
+            "trial_id": 7,
+            "image": "data/007072_img.nii",
+            "mask": "data/007072_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007076",
+            "trial_id": 7,
+            "image": "data/007076_img.nii",
+            "mask": "data/007076_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007080",
+            "trial_id": 7,
+            "image": "data/007080_img.nii",
+            "mask": "data/007080_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007082",
+            "trial_id": 7,
+            "image": "data/007082_img.nii",
+            "mask": "data/007082_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007083",
+            "trial_id": 7,
+            "image": "data/007083_img.nii",
+            "mask": "data/007083_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007089",
+            "trial_id": 7,
+            "image": "data/007089_img.nii",
+            "mask": "data/007089_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007091",
+            "trial_id": 7,
+            "image": "data/007091_img.nii",
+            "mask": "data/007091_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007093",
+            "trial_id": 7,
+            "image": "data/007093_img.nii",
+            "mask": "data/007093_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007100",
+            "trial_id": 7,
+            "image": "data/007100_img.nii",
+            "mask": "data/007100_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007102",
+            "trial_id": 7,
+            "image": "data/007102_img.nii",
+            "mask": "data/007102_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007105",
+            "trial_id": 7,
+            "image": "data/007105_img.nii",
+            "mask": "data/007105_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007109",
+            "trial_id": 7,
+            "image": "data/007109_img.nii",
+            "mask": "data/007109_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007130",
+            "trial_id": 7,
+            "image": "data/007130_img.nii",
+            "mask": "data/007130_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007132",
+            "trial_id": 7,
+            "image": "data/007132_img.nii",
+            "mask": "data/007132_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007134",
+            "trial_id": 7,
+            "image": "data/007134_img.nii",
+            "mask": "data/007134_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007137",
+            "trial_id": 7,
+            "image": "data/007137_img.nii",
+            "mask": "data/007137_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007138",
+            "trial_id": 7,
+            "image": "data/007138_img.nii",
+            "mask": "data/007138_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007155",
+            "trial_id": 7,
+            "image": "data/007155_img.nii",
+            "mask": "data/007155_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007157",
+            "trial_id": 7,
+            "image": "data/007157_img.nii",
+            "mask": "data/007157_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007158",
+            "trial_id": 7,
+            "image": "data/007158_img.nii",
+            "mask": "data/007158_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007159",
+            "trial_id": 7,
+            "image": "data/007159_img.nii",
+            "mask": "data/007159_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007164",
+            "trial_id": 7,
+            "image": "data/007164_img.nii",
+            "mask": "data/007164_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007165",
+            "trial_id": 7,
+            "image": "data/007165_img.nii",
+            "mask": "data/007165_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007169",
+            "trial_id": 7,
+            "image": "data/007169_img.nii",
+            "mask": "data/007169_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007170",
+            "trial_id": 7,
+            "image": "data/007170_img.nii",
+            "mask": "data/007170_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007180",
+            "trial_id": 7,
+            "image": "data/007180_img.nii",
+            "mask": "data/007180_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007185",
+            "trial_id": 7,
+            "image": "data/007185_img.nii",
+            "mask": "data/007185_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007188",
+            "trial_id": 7,
+            "image": "data/007188_img.nii",
+            "mask": "data/007188_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007189",
+            "trial_id": 7,
+            "image": "data/007189_img.nii",
+            "mask": "data/007189_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007195",
+            "trial_id": 7,
+            "image": "data/007195_img.nii",
+            "mask": "data/007195_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007202",
+            "trial_id": 7,
+            "image": "data/007202_img.nii",
+            "mask": "data/007202_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007203",
+            "trial_id": 7,
+            "image": "data/007203_img.nii",
+            "mask": "data/007203_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007204",
+            "trial_id": 7,
+            "image": "data/007204_img.nii",
+            "mask": "data/007204_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007205",
+            "trial_id": 7,
+            "image": "data/007205_img.nii",
+            "mask": "data/007205_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007207",
+            "trial_id": 7,
+            "image": "data/007207_img.nii",
+            "mask": "data/007207_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007208",
+            "trial_id": 7,
+            "image": "data/007208_img.nii",
+            "mask": "data/007208_mask.nii"
+          }
+        ],
+        "val": [
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007013",
+            "trial_id": 7,
+            "image": "data/007013_img.nii",
+            "mask": "data/007013_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007030",
+            "trial_id": 7,
+            "image": "data/007030_img.nii",
+            "mask": "data/007030_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007034",
+            "trial_id": 7,
+            "image": "data/007034_img.nii",
+            "mask": "data/007034_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007035",
+            "trial_id": 7,
+            "image": "data/007035_img.nii",
+            "mask": "data/007035_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007042",
+            "trial_id": 7,
+            "image": "data/007042_img.nii",
+            "mask": "data/007042_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007048",
+            "trial_id": 7,
+            "image": "data/007048_img.nii",
+            "mask": "data/007048_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007067",
+            "trial_id": 7,
+            "image": "data/007067_img.nii",
+            "mask": "data/007067_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007070",
+            "trial_id": 7,
+            "image": "data/007070_img.nii",
+            "mask": "data/007070_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007081",
+            "trial_id": 7,
+            "image": "data/007081_img.nii",
+            "mask": "data/007081_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007103",
+            "trial_id": 7,
+            "image": "data/007103_img.nii",
+            "mask": "data/007103_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007111",
+            "trial_id": 7,
+            "image": "data/007111_img.nii",
+            "mask": "data/007111_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007160",
+            "trial_id": 7,
+            "image": "data/007160_img.nii",
+            "mask": "data/007160_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007166",
+            "trial_id": 7,
+            "image": "data/007166_img.nii",
+            "mask": "data/007166_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007184",
+            "trial_id": 7,
+            "image": "data/007184_img.nii",
+            "mask": "data/007184_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007190",
+            "trial_id": 7,
+            "image": "data/007190_img.nii",
+            "mask": "data/007190_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007209",
+            "trial_id": 7,
+            "image": "data/007209_img.nii",
+            "mask": "data/007209_mask.nii"
+          }
+        ],
+        "test": [
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007039",
+            "trial_id": 7,
+            "image": "data/007039_img.nii",
+            "mask": "data/007039_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007047",
+            "trial_id": 7,
+            "image": "data/007047_img.nii",
+            "mask": "data/007047_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007050",
+            "trial_id": 7,
+            "image": "data/007050_img.nii",
+            "mask": "data/007050_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007054",
+            "trial_id": 7,
+            "image": "data/007054_img.nii",
+            "mask": "data/007054_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007059",
+            "trial_id": 7,
+            "image": "data/007059_img.nii",
+            "mask": "data/007059_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007075",
+            "trial_id": 7,
+            "image": "data/007075_img.nii",
+            "mask": "data/007075_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007078",
+            "trial_id": 7,
+            "image": "data/007078_img.nii",
+            "mask": "data/007078_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007090",
+            "trial_id": 7,
+            "image": "data/007090_img.nii",
+            "mask": "data/007090_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007106",
+            "trial_id": 7,
+            "image": "data/007106_img.nii",
+            "mask": "data/007106_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007112",
+            "trial_id": 7,
+            "image": "data/007112_img.nii",
+            "mask": "data/007112_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007135",
+            "trial_id": 7,
+            "image": "data/007135_img.nii",
+            "mask": "data/007135_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007154",
+            "trial_id": 7,
+            "image": "data/007154_img.nii",
+            "mask": "data/007154_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007156",
+            "trial_id": 7,
+            "image": "data/007156_img.nii",
+            "mask": "data/007156_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007161",
+            "trial_id": 7,
+            "image": "data/007161_img.nii",
+            "mask": "data/007161_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007186",
+            "trial_id": 7,
+            "image": "data/007186_img.nii",
+            "mask": "data/007186_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007194",
+            "trial_id": 7,
+            "image": "data/007194_img.nii",
+            "mask": "data/007194_mask.nii"
+          },
+          {
+            "site": "INST4_PMRIDB",
+            "case_id": "007198",
+            "trial_id": 7,
+            "image": "data/007198_img.nii",
+            "mask": "data/007198_mask.nii"
+          }
+        ]
+      }
+    },
+    "INST5_PROMISE12": {
+      "inst_id": 5,
+      "total_cases": 24,
+      "counts": {
+        "train": 14,
+        "val": 5,
+        "test": 5
+      },
+      "splits": {
+        "train": [
+          {
+            "site": "INST5_PROMISE12",
+            "case_id": "005001",
+            "trial_id": 5,
+            "image": "data/005001_img.nii",
+            "mask": "data/005001_mask.nii"
+          },
+          {
+            "site": "INST5_PROMISE12",
+            "case_id": "005002",
+            "trial_id": 5,
+            "image": "data/005002_img.nii",
+            "mask": "data/005002_mask.nii"
+          },
+          {
+            "site": "INST5_PROMISE12",
+            "case_id": "005007",
+            "trial_id": 5,
+            "image": "data/005007_img.nii",
+            "mask": "data/005007_mask.nii"
+          },
+          {
+            "site": "INST5_PROMISE12",
+            "case_id": "005008",
+            "trial_id": 5,
+            "image": "data/005008_img.nii",
+            "mask": "data/005008_mask.nii"
+          },
+          {
+            "site": "INST5_PROMISE12",
+            "case_id": "005010",
+            "trial_id": 5,
+            "image": "data/005010_img.nii",
+            "mask": "data/005010_mask.nii"
+          },
+          {
+            "site": "INST5_PROMISE12",
+            "case_id": "005012",
+            "trial_id": 5,
+            "image": "data/005012_img.nii",
+            "mask": "data/005012_mask.nii"
+          },
+          {
+            "site": "INST5_PROMISE12",
+            "case_id": "005014",
+            "trial_id": 5,
+            "image": "data/005014_img.nii",
+            "mask": "data/005014_mask.nii"
+          },
+          {
+            "site": "INST5_PROMISE12",
+            "case_id": "005015",
+            "trial_id": 5,
+            "image": "data/005015_img.nii",
+            "mask": "data/005015_mask.nii"
+          },
+          {
+            "site": "INST5_PROMISE12",
+            "case_id": "005016",
+            "trial_id": 5,
+            "image": "data/005016_img.nii",
+            "mask": "data/005016_mask.nii"
+          },
+          {
+            "site": "INST5_PROMISE12",
+            "case_id": "005017",
+            "trial_id": 5,
+            "image": "data/005017_img.nii",
+            "mask": "data/005017_mask.nii"
+          },
+          {
+            "site": "INST5_PROMISE12",
+            "case_id": "005019",
+            "trial_id": 5,
+            "image": "data/005019_img.nii",
+            "mask": "data/005019_mask.nii"
+          },
+          {
+            "site": "INST5_PROMISE12",
+            "case_id": "005021",
+            "trial_id": 5,
+            "image": "data/005021_img.nii",
+            "mask": "data/005021_mask.nii"
+          },
+          {
+            "site": "INST5_PROMISE12",
+            "case_id": "005022",
+            "trial_id": 5,
+            "image": "data/005022_img.nii",
+            "mask": "data/005022_mask.nii"
+          },
+          {
+            "site": "INST5_PROMISE12",
+            "case_id": "005023",
+            "trial_id": 5,
+            "image": "data/005023_img.nii",
+            "mask": "data/005023_mask.nii"
+          }
+        ],
+        "val": [
+          {
+            "site": "INST5_PROMISE12",
+            "case_id": "005004",
+            "trial_id": 5,
+            "image": "data/005004_img.nii",
+            "mask": "data/005004_mask.nii"
+          },
+          {
+            "site": "INST5_PROMISE12",
+            "case_id": "005006",
+            "trial_id": 5,
+            "image": "data/005006_img.nii",
+            "mask": "data/005006_mask.nii"
+          },
+          {
+            "site": "INST5_PROMISE12",
+            "case_id": "005011",
+            "trial_id": 5,
+            "image": "data/005011_img.nii",
+            "mask": "data/005011_mask.nii"
+          },
+          {
+            "site": "INST5_PROMISE12",
+            "case_id": "005018",
+            "trial_id": 5,
+            "image": "data/005018_img.nii",
+            "mask": "data/005018_mask.nii"
+          },
+          {
+            "site": "INST5_PROMISE12",
+            "case_id": "005024",
+            "trial_id": 5,
+            "image": "data/005024_img.nii",
+            "mask": "data/005024_mask.nii"
+          }
+        ],
+        "test": [
+          {
+            "site": "INST5_PROMISE12",
+            "case_id": "005000",
+            "trial_id": 5,
+            "image": "data/005000_img.nii",
+            "mask": "data/005000_mask.nii"
+          },
+          {
+            "site": "INST5_PROMISE12",
+            "case_id": "005003",
+            "trial_id": 5,
+            "image": "data/005003_img.nii",
+            "mask": "data/005003_mask.nii"
+          },
+          {
+            "site": "INST5_PROMISE12",
+            "case_id": "005005",
+            "trial_id": 5,
+            "image": "data/005005_img.nii",
+            "mask": "data/005005_mask.nii"
+          },
+          {
+            "site": "INST5_PROMISE12",
+            "case_id": "005009",
+            "trial_id": 5,
+            "image": "data/005009_img.nii",
+            "mask": "data/005009_mask.nii"
+          },
+          {
+            "site": "INST5_PROMISE12",
+            "case_id": "005013",
+            "trial_id": 5,
+            "image": "data/005013_img.nii",
+            "mask": "data/005013_mask.nii"
+          }
+        ]
+      }
+    },
+    "INST6_PROMISE12": {
+      "inst_id": 6,
+      "total_cases": 24,
+      "counts": {
+        "train": 14,
+        "val": 5,
+        "test": 5
+      },
+      "splits": {
+        "train": [
+          {
+            "site": "INST6_PROMISE12",
+            "case_id": "005025",
+            "trial_id": 5,
+            "image": "data/005025_img.nii",
+            "mask": "data/005025_mask.nii"
+          },
+          {
+            "site": "INST6_PROMISE12",
+            "case_id": "005026",
+            "trial_id": 5,
+            "image": "data/005026_img.nii",
+            "mask": "data/005026_mask.nii"
+          },
+          {
+            "site": "INST6_PROMISE12",
+            "case_id": "005027",
+            "trial_id": 5,
+            "image": "data/005027_img.nii",
+            "mask": "data/005027_mask.nii"
+          },
+          {
+            "site": "INST6_PROMISE12",
+            "case_id": "005028",
+            "trial_id": 5,
+            "image": "data/005028_img.nii",
+            "mask": "data/005028_mask.nii"
+          },
+          {
+            "site": "INST6_PROMISE12",
+            "case_id": "005032",
+            "trial_id": 5,
+            "image": "data/005032_img.nii",
+            "mask": "data/005032_mask.nii"
+          },
+          {
+            "site": "INST6_PROMISE12",
+            "case_id": "005033",
+            "trial_id": 5,
+            "image": "data/005033_img.nii",
+            "mask": "data/005033_mask.nii"
+          },
+          {
+            "site": "INST6_PROMISE12",
+            "case_id": "005035",
+            "trial_id": 5,
+            "image": "data/005035_img.nii",
+            "mask": "data/005035_mask.nii"
+          },
+          {
+            "site": "INST6_PROMISE12",
+            "case_id": "005036",
+            "trial_id": 5,
+            "image": "data/005036_img.nii",
+            "mask": "data/005036_mask.nii"
+          },
+          {
+            "site": "INST6_PROMISE12",
+            "case_id": "005037",
+            "trial_id": 5,
+            "image": "data/005037_img.nii",
+            "mask": "data/005037_mask.nii"
+          },
+          {
+            "site": "INST6_PROMISE12",
+            "case_id": "005039",
+            "trial_id": 5,
+            "image": "data/005039_img.nii",
+            "mask": "data/005039_mask.nii"
+          },
+          {
+            "site": "INST6_PROMISE12",
+            "case_id": "005041",
+            "trial_id": 5,
+            "image": "data/005041_img.nii",
+            "mask": "data/005041_mask.nii"
+          },
+          {
+            "site": "INST6_PROMISE12",
+            "case_id": "005043",
+            "trial_id": 5,
+            "image": "data/005043_img.nii",
+            "mask": "data/005043_mask.nii"
+          },
+          {
+            "site": "INST6_PROMISE12",
+            "case_id": "005048",
+            "trial_id": 5,
+            "image": "data/005048_img.nii",
+            "mask": "data/005048_mask.nii"
+          },
+          {
+            "site": "INST6_PROMISE12",
+            "case_id": "005049",
+            "trial_id": 5,
+            "image": "data/005049_img.nii",
+            "mask": "data/005049_mask.nii"
+          }
+        ],
+        "val": [
+          {
+            "site": "INST6_PROMISE12",
+            "case_id": "005029",
+            "trial_id": 5,
+            "image": "data/005029_img.nii",
+            "mask": "data/005029_mask.nii"
+          },
+          {
+            "site": "INST6_PROMISE12",
+            "case_id": "005030",
+            "trial_id": 5,
+            "image": "data/005030_img.nii",
+            "mask": "data/005030_mask.nii"
+          },
+          {
+            "site": "INST6_PROMISE12",
+            "case_id": "005031",
+            "trial_id": 5,
+            "image": "data/005031_img.nii",
+            "mask": "data/005031_mask.nii"
+          },
+          {
+            "site": "INST6_PROMISE12",
+            "case_id": "005034",
+            "trial_id": 5,
+            "image": "data/005034_img.nii",
+            "mask": "data/005034_mask.nii"
+          },
+          {
+            "site": "INST6_PROMISE12",
+            "case_id": "005038",
+            "trial_id": 5,
+            "image": "data/005038_img.nii",
+            "mask": "data/005038_mask.nii"
+          }
+        ],
+        "test": [
+          {
+            "site": "INST6_PROMISE12",
+            "case_id": "005040",
+            "trial_id": 5,
+            "image": "data/005040_img.nii",
+            "mask": "data/005040_mask.nii"
+          },
+          {
+            "site": "INST6_PROMISE12",
+            "case_id": "005042",
+            "trial_id": 5,
+            "image": "data/005042_img.nii",
+            "mask": "data/005042_mask.nii"
+          },
+          {
+            "site": "INST6_PROMISE12",
+            "case_id": "005044",
+            "trial_id": 5,
+            "image": "data/005044_img.nii",
+            "mask": "data/005044_mask.nii"
+          },
+          {
+            "site": "INST6_PROMISE12",
+            "case_id": "005045",
+            "trial_id": 5,
+            "image": "data/005045_img.nii",
+            "mask": "data/005045_mask.nii"
+          },
+          {
+            "site": "INST6_PROMISE12",
+            "case_id": "005046",
+            "trial_id": 5,
+            "image": "data/005046_img.nii",
+            "mask": "data/005046_mask.nii"
+          }
+        ]
+      }
+    },
+    "INST7_PROMISE12": {
+      "inst_id": 7,
+      "total_cases": 19,
+      "counts": {
+        "train": 11,
+        "val": 4,
+        "test": 4
+      },
+      "splits": {
+        "train": [
+          {
+            "site": "INST7_PROMISE12",
+            "case_id": "005050",
+            "trial_id": 5,
+            "image": "data/005050_img.nii",
+            "mask": "data/005050_mask.nii"
+          },
+          {
+            "site": "INST7_PROMISE12",
+            "case_id": "005054",
+            "trial_id": 5,
+            "image": "data/005054_img.nii",
+            "mask": "data/005054_mask.nii"
+          },
+          {
+            "site": "INST7_PROMISE12",
+            "case_id": "005055",
+            "trial_id": 5,
+            "image": "data/005055_img.nii",
+            "mask": "data/005055_mask.nii"
+          },
+          {
+            "site": "INST7_PROMISE12",
+            "case_id": "005060",
+            "trial_id": 5,
+            "image": "data/005060_img.nii",
+            "mask": "data/005060_mask.nii"
+          },
+          {
+            "site": "INST7_PROMISE12",
+            "case_id": "005063",
+            "trial_id": 5,
+            "image": "data/005063_img.nii",
+            "mask": "data/005063_mask.nii"
+          },
+          {
+            "site": "INST7_PROMISE12",
+            "case_id": "005067",
+            "trial_id": 5,
+            "image": "data/005067_img.nii",
+            "mask": "data/005067_mask.nii"
+          },
+          {
+            "site": "INST7_PROMISE12",
+            "case_id": "005068",
+            "trial_id": 5,
+            "image": "data/005068_img.nii",
+            "mask": "data/005068_mask.nii"
+          },
+          {
+            "site": "INST7_PROMISE12",
+            "case_id": "005069",
+            "trial_id": 5,
+            "image": "data/005069_img.nii",
+            "mask": "data/005069_mask.nii"
+          },
+          {
+            "site": "INST7_PROMISE12",
+            "case_id": "005070",
+            "trial_id": 5,
+            "image": "data/005070_img.nii",
+            "mask": "data/005070_mask.nii"
+          },
+          {
+            "site": "INST7_PROMISE12",
+            "case_id": "005073",
+            "trial_id": 5,
+            "image": "data/005073_img.nii",
+            "mask": "data/005073_mask.nii"
+          },
+          {
+            "site": "INST7_PROMISE12",
+            "case_id": "005074",
+            "trial_id": 5,
+            "image": "data/005074_img.nii",
+            "mask": "data/005074_mask.nii"
+          }
+        ],
+        "val": [
+          {
+            "site": "INST7_PROMISE12",
+            "case_id": "005053",
+            "trial_id": 5,
+            "image": "data/005053_img.nii",
+            "mask": "data/005053_mask.nii"
+          },
+          {
+            "site": "INST7_PROMISE12",
+            "case_id": "005057",
+            "trial_id": 5,
+            "image": "data/005057_img.nii",
+            "mask": "data/005057_mask.nii"
+          },
+          {
+            "site": "INST7_PROMISE12",
+            "case_id": "005058",
+            "trial_id": 5,
+            "image": "data/005058_img.nii",
+            "mask": "data/005058_mask.nii"
+          },
+          {
+            "site": "INST7_PROMISE12",
+            "case_id": "005065",
+            "trial_id": 5,
+            "image": "data/005065_img.nii",
+            "mask": "data/005065_mask.nii"
+          }
+        ],
+        "test": [
+          {
+            "site": "INST7_PROMISE12",
+            "case_id": "005051",
+            "trial_id": 5,
+            "image": "data/005051_img.nii",
+            "mask": "data/005051_mask.nii"
+          },
+          {
+            "site": "INST7_PROMISE12",
+            "case_id": "005052",
+            "trial_id": 5,
+            "image": "data/005052_img.nii",
+            "mask": "data/005052_mask.nii"
+          },
+          {
+            "site": "INST7_PROMISE12",
+            "case_id": "005059",
+            "trial_id": 5,
+            "image": "data/005059_img.nii",
+            "mask": "data/005059_mask.nii"
+          },
+          {
+            "site": "INST7_PROMISE12",
+            "case_id": "005061",
+            "trial_id": 5,
+            "image": "data/005061_img.nii",
+            "mask": "data/005061_mask.nii"
+          }
+        ]
+      }
+    }
+  },
+  "min_n_test": 4,
+  "small_test_sites": {},
+  "total_cases": 268
+}

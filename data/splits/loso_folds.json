@@ -1,0 +1,67 @@
+{
+  "split_version": "v1-frozen-d08",
+  "seed": 42,
+  "description": "Leave-one-site-out (LOSO) folds for cross-site fairness and generalization.",
+  "folds": {
+    "INST2_PROSTATE3T": {
+      "train_sites": [
+        "INST3_PROSTATEDX",
+        "INST4_PMRIDB",
+        "INST5_PROMISE12",
+        "INST6_PROMISE12",
+        "INST7_PROMISE12"
+      ],
+      "test_site": "INST2_PROSTATE3T"
+    },
+    "INST3_PROSTATEDX": {
+      "train_sites": [
+        "INST2_PROSTATE3T",
+        "INST4_PMRIDB",
+        "INST5_PROMISE12",
+        "INST6_PROMISE12",
+        "INST7_PROMISE12"
+      ],
+      "test_site": "INST3_PROSTATEDX"
+    },
+    "INST4_PMRIDB": {
+      "train_sites": [
+        "INST2_PROSTATE3T",
+        "INST3_PROSTATEDX",
+        "INST5_PROMISE12",
+        "INST6_PROMISE12",
+        "INST7_PROMISE12"
+      ],
+      "test_site": "INST4_PMRIDB"
+    },
+    "INST5_PROMISE12": {
+      "train_sites": [
+        "INST2_PROSTATE3T",
+        "INST3_PROSTATEDX",
+        "INST4_PMRIDB",
+        "INST6_PROMISE12",
+        "INST7_PROMISE12"
+      ],
+      "test_site": "INST5_PROMISE12"
+    },
+    "INST6_PROMISE12": {
+      "train_sites": [
+        "INST2_PROSTATE3T",
+        "INST3_PROSTATEDX",
+        "INST4_PMRIDB",
+        "INST5_PROMISE12",
+        "INST7_PROMISE12"
+      ],
+      "test_site": "INST6_PROMISE12"
+    },
+    "INST7_PROMISE12": {
+      "train_sites": [
+        "INST2_PROSTATE3T",
+        "INST3_PROSTATEDX",
+        "INST4_PMRIDB",
+        "INST5_PROMISE12",
+        "INST6_PROMISE12"
+      ],
+      "test_site": "INST7_PROMISE12"
+    }
+  }
+}

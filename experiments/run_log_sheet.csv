@@ -1,0 +1,11 @@
+run_id,source_ref,day,owner,status,git_commit,git_dirty,method,aggregation,mode_precision,seed,sites,batch_size,max_steps,split_version,is_test_eval,gpu_name,vram_limit_mb,peak_vram_mb,peak_reserved_mb,duration_sec,avg_dice,worst_site_dice,error_summary
+d01-smoke-none-s0-20261224-183833,main,1,I3,ok,ddab00c,false,smoke,none,infer,0,SYNTHETIC,1,1,smoke-only,false,Tesla T4,8192,2771.21,3104.0,16.304,,,
+d03-smoke-none-s0-20261226-162511,main,3,I3,ok,c15aeff,false,smoke,none,fp32,0,SYNTHETIC,1,1,smoke-only,false,Tesla T4,8192,3537.25,3894.0,11.916,,,
+d08-smoke-none-s0-20270101-140825,PR#35,8,I3,ok,3b675e8,false,smoke,none,fp32,0,SYNTHETIC,1,6,smoke-only,false,Tesla T4,8192,3536.54,3912.0,35.216,,,
+d08-smoke-none-s0-20270101-140900,PR#35,8,I3,failed,3b675e8,false,smoke,none,int8,0,SYNTHETIC,1,6,smoke-only,false,Tesla T4,8192,214.35,262.0,11.965,,,RuntimeError: ValueError: Only two or three dimensional matrices are supported for argument A
+d08-smoke-none-s0-20270101-174143,PR#35,8,I3,ok,a81b64e,false,smoke,none,fp32,0,SYNTHETIC,1,6,smoke-only,false,Tesla T4,8192,3536.54,3912.0,27.281,,,
+d08-smoke-none-s0-20270101-174211,PR#35,8,I3,ok,a81b64e,false,smoke,none,int8,0,SYNTHETIC,1,6,smoke-only,false,Tesla T4,8192,3367.30,3670.0,14.061,,,
+d08-smoke-none-s0-20270101-184232,PR#35,8,I3,ok,a81b64e,false,smoke,none,fp32,0,SYNTHETIC,1,50,smoke-only,false,Tesla T4,8192,3536.54,3912.0,49.142,,,
+d08-smoke-none-s0-20270101-184321,PR#35,8,I3,ok,a81b64e,false,smoke,none,int8,0,SYNTHETIC,1,50,smoke-only,false,Tesla T4,8192,3367.30,3670.0,29.500,,,
+d08-smoke-none-s0-20270101-184351,PR#35,8,I3,ok,a81b64e,false,smoke,none,fp32,0,SYNTHETIC,2,50,smoke-only,false,Tesla T4,8192,6697.11,7376.0,61.345,,,
+d08-smoke-none-s0-20270101-184452,PR#35,8,I3,ok,a81b64e,false,smoke,none,int8,0,SYNTHETIC,2,50,smoke-only,false,Tesla T4,8192,6599.86,7194.0,50.033,,,
